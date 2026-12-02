@@ -40,6 +40,10 @@ aside a span:last-child{font-variant-numeric:tabular-nums;color:#5b6661}
 #prev{left:10px}#next{right:10px}
 .lbl{display:inline}@media(max-width:720px){.lbl{display:none}header h1{display:none}.pg{margin-right:auto}.side{display:none}}
 @media(prefers-reduced-motion:reduce){.leaf,.face::after,aside{transition:none}}
+.modal{position:fixed;inset:0;z-index:50;background:#01262acc;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.show{display:flex}.mbox{width:min(820px,100%);height:min(92vh,100%);background:#fbfaf6;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 60px #000a}
+.mhead{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 18px;background:#014f58;color:#fff;font-weight:600}.mhead span{margin-right:auto}
+.mbox iframe{flex:1;border:0;width:100%;background:#fbfaf6}
 </style></head><body>
 <header>
 <button id="menu" aria-label="Daftar isi" title="Daftar isi">☰ <span class="lbl">Daftar Isi</span></button>
@@ -49,16 +53,17 @@ aside a span:last-child{font-variant-numeric:tabular-nums;color:#5b6661}
 <a class="btn" href="E-Modul_Nahwu_Tathbiqi.pdf" download title="Unduh PDF">⬇ <span class="lbl">PDF</span></a>
 </header>
 <aside id="toc" aria-label="Daftar isi"><h2>Daftar Isi</h2></aside><div class="scrim" id="scrim"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Latihan"><div class="mbox"><div class="mhead"><span id="mt">Latihan</span><button id="mx">✕ Tutup</button></div><iframe id="mf" title="Latihan interaktif"></iframe></div></div>
 <main id="stage"><button class="side" id="prev" aria-label="Halaman sebelumnya">‹</button><div id="book"></div><button class="side" id="next" aria-label="Halaman berikutnya">›</button></main>
 <script>
 {
-const N=117,RATIO=1000/1415,LINKS={"4": [[0.0672, 0.1906, 0.8657, 0.0255, 3], [0.0672, 0.2286, 0.8657, 0.0255, 6], [0.0672, 0.2665, 0.8657, 0.0255, 8], [0.0672, 0.2903, 0.8657, 0.0243, 9], [0.0672, 0.3129, 0.8657, 0.0243, 20], [0.0672, 0.3354, 0.8657, 0.0243, 23], [0.0672, 0.358, 0.8657, 0.0243, 25], [0.0672, 0.3805, 0.8657, 0.0243, 30], [0.0672, 0.4031, 0.8657, 0.0243, 33], [0.0672, 0.4256, 0.8657, 0.0243, 35], [0.0672, 0.447, 0.8657, 0.0237, 36], [0.0672, 0.4678, 0.8657, 0.0237, 39], [0.0672, 0.4886, 0.8657, 0.0237, 45], [0.0672, 0.5093, 0.8657, 0.0237, 49], [0.0672, 0.5313, 0.8657, 0.0243, 52], [0.0672, 0.5539, 0.8657, 0.0243, 58], [0.0672, 0.5907, 0.8657, 0.0255, 59], [0.0672, 0.6144, 0.8657, 0.0243, 60], [0.0672, 0.637, 0.8657, 0.0243, 62], [0.0672, 0.6595, 0.8657, 0.0243, 66], [0.0672, 0.6821, 0.8657, 0.0243, 69], [0.0672, 0.7047, 0.8657, 0.0243, 71], [0.0672, 0.7272, 0.8657, 0.0243, 74], [0.0672, 0.7498, 0.8657, 0.0243, 80], [0.0672, 0.7723, 0.8657, 0.0243, 83], [0.0672, 0.7949, 0.8657, 0.0243, 88], [0.0672, 0.8175, 0.8657, 0.0243, 90], [0.0672, 0.84, 0.8657, 0.0243, 92]], "5": [[0.0672, 0.1834, 0.8657, 0.0243, 94], [0.0672, 0.206, 0.8657, 0.0243, 98], [0.0672, 0.2286, 0.8657, 0.0243, 103], [0.0672, 0.2654, 0.8657, 0.0255, 104], [0.0672, 0.2891, 0.8657, 0.0243, 105], [0.0672, 0.3117, 0.8657, 0.0243, 107], [0.0672, 0.3342, 0.8657, 0.0243, 110], [0.0672, 0.3568, 0.8657, 0.0243, 111], [0.0672, 0.3793, 0.8657, 0.0243, 116], [0.0672, 0.4161, 0.8657, 0.0255, 117]], "19": [[0.1814, 0.4132, 0.6166, 0.4346, "https://ubuh-project.github.io/latihan-nahwu/?bab=1"]], "58": [[0.1814, 0.4132, 0.6166, 0.4346, "https://ubuh-project.github.io/latihan-nahwu/?bab=1"]], "103": [[0.1814, 0.4132, 0.6166, 0.4346, "https://ubuh-project.github.io/latihan-nahwu/?bab=2"]], "116": [[0.3069, 0.285, 0.3862, 0.2731, "https://ubuh-project.github.io/latihan-nahwu/?bab=3"], [0.2313, 0.5913, 0.5374, 0.0166, "https://ubuh-project.github.io/latihan-nahwu/?bab=3"]]},TOC=[[0, "Kata Pengantar", 3], [0, "Peta Konsep I‘rāb", 6], [0, "BAB I · Marfū‘ātul Asmā’ (Isim yang Dibaca Rafa‘)", 8], [1, "Fā‘il", 9], [1, "Nā’ibul Fā‘il", 20], [1, "Mubtada’", 23], [1, "Khabar", 25], [1, "Isim Kāna & Saudara-saudaranya", 30], [1, "Khabar Inna & Saudara-saudaranya", 33], [1, "At-Tābi‘ lil Marfū‘", 35], [2, "Na‘at", 36], [2, "‘Aṭaf", 39], [2, "Taukīd", 45], [2, "Badal", 49], [1, "Tugas Kelompok", 52], [1, "Latihan Bab I (QR Code)", 58], [0, "BAB II · Manṣūbātul Asmā’ (Isim yang Dibaca Naṣab)", 59], [1, "Maf‘ūl Bih", 60], [1, "Maf‘ūl Muṭlaq / Maṣdar", 62], [1, "Ẓaraf Zamān & Ẓaraf Makān", 66], [1, "Ḥāl", 69], [1, "Tamyīz", 71], [1, "Istiṡnā’", 74], [1, "Lā Nāfiyah lil Jinsi", 80], [1, "Munādā", 83], [1, "Khabar Kāna & Saudara-saudaranya", 88], [1, "Isim Inna & Saudara-saudaranya", 90], [1, "Maf‘ūl li Ajlih", 92], [1, "Maf‘ūl Ma‘ah", 94], [1, "Tugas Kelompok", 98], [1, "Latihan Bab II (QR Code)", 103], [0, "BAB III · Makhfūḍātul Asmā’ (Isim yang Dibaca Jar)", 104], [1, "Makhfūḍ bil Ḥarf", 105], [1, "Makhfūḍ bil Iḍāfah", 107], [1, "Diskusi Antar Kelompok", 110], [1, "Teks Bacaan", 111], [1, "Latihan Bab III (QR Code)", 116], [0, "Profil Pengembang", 117]];
+const N=117,RATIO=1000/1415,LINKS={"4": [[0.0672, 0.1906, 0.8657, 0.0255, 3], [0.0672, 0.2286, 0.8657, 0.0255, 6], [0.0672, 0.2665, 0.8657, 0.0255, 8], [0.0672, 0.2903, 0.8657, 0.0243, 9], [0.0672, 0.3129, 0.8657, 0.0243, 20], [0.0672, 0.3354, 0.8657, 0.0243, 23], [0.0672, 0.358, 0.8657, 0.0243, 25], [0.0672, 0.3805, 0.8657, 0.0243, 30], [0.0672, 0.4031, 0.8657, 0.0243, 33], [0.0672, 0.4256, 0.8657, 0.0243, 35], [0.0672, 0.447, 0.8657, 0.0237, 36], [0.0672, 0.4678, 0.8657, 0.0237, 39], [0.0672, 0.4886, 0.8657, 0.0237, 45], [0.0672, 0.5093, 0.8657, 0.0237, 49], [0.0672, 0.5313, 0.8657, 0.0243, 52], [0.0672, 0.5539, 0.8657, 0.0243, 58], [0.0672, 0.5907, 0.8657, 0.0255, 59], [0.0672, 0.6144, 0.8657, 0.0243, 60], [0.0672, 0.637, 0.8657, 0.0243, 62], [0.0672, 0.6595, 0.8657, 0.0243, 66], [0.0672, 0.6821, 0.8657, 0.0243, 69], [0.0672, 0.7047, 0.8657, 0.0243, 71], [0.0672, 0.7272, 0.8657, 0.0243, 74], [0.0672, 0.7498, 0.8657, 0.0243, 80], [0.0672, 0.7723, 0.8657, 0.0243, 83], [0.0672, 0.7949, 0.8657, 0.0243, 88], [0.0672, 0.8175, 0.8657, 0.0243, 90], [0.0672, 0.84, 0.8657, 0.0243, 92]], "5": [[0.0672, 0.1834, 0.8657, 0.0243, 94], [0.0672, 0.206, 0.8657, 0.0243, 98], [0.0672, 0.2286, 0.8657, 0.0243, 103], [0.0672, 0.2654, 0.8657, 0.0255, 104], [0.0672, 0.2891, 0.8657, 0.0243, 105], [0.0672, 0.3117, 0.8657, 0.0243, 107], [0.0672, 0.3342, 0.8657, 0.0243, 110], [0.0672, 0.3568, 0.8657, 0.0243, 111], [0.0672, 0.3793, 0.8657, 0.0243, 116], [0.0672, 0.4161, 0.8657, 0.0255, 117]], "19": [[0.2193, 0.4775, 0.5408, 0.3059, "LAT1"]], "58": [[0.2193, 0.4775, 0.5408, 0.3059, "LAT1"]], "103": [[0.2193, 0.4775, 0.5408, 0.3059, "LAT2"]], "116": [[0.1868, 0.2852, 0.6263, 0.3543, "LAT3"]]},TOC=[[0, "Kata Pengantar", 3], [0, "Peta Konsep I‘rāb", 6], [0, "BAB I · Marfū‘ātul Asmā’ (Isim yang Dibaca Rafa‘)", 8], [1, "Fā‘il", 9], [1, "Nā’ibul Fā‘il", 20], [1, "Mubtada’", 23], [1, "Khabar", 25], [1, "Isim Kāna & Saudara-saudaranya", 30], [1, "Khabar Inna & Saudara-saudaranya", 33], [1, "At-Tābi‘ lil Marfū‘", 35], [2, "Na‘at", 36], [2, "‘Aṭaf", 39], [2, "Taukīd", 45], [2, "Badal", 49], [1, "Tugas Kelompok", 52], [1, "Latihan Bab I (QR Code)", 58], [0, "BAB II · Manṣūbātul Asmā’ (Isim yang Dibaca Naṣab)", 59], [1, "Maf‘ūl Bih", 60], [1, "Maf‘ūl Muṭlaq / Maṣdar", 62], [1, "Ẓaraf Zamān & Ẓaraf Makān", 66], [1, "Ḥāl", 69], [1, "Tamyīz", 71], [1, "Istiṡnā’", 74], [1, "Lā Nāfiyah lil Jinsi", 80], [1, "Munādā", 83], [1, "Khabar Kāna & Saudara-saudaranya", 88], [1, "Isim Inna & Saudara-saudaranya", 90], [1, "Maf‘ūl li Ajlih", 92], [1, "Maf‘ūl Ma‘ah", 94], [1, "Tugas Kelompok", 98], [1, "Latihan Bab II (QR Code)", 103], [0, "BAB III · Makhfūḍātul Asmā’ (Isim yang Dibaca Jar)", 104], [1, "Makhfūḍ bil Ḥarf", 105], [1, "Makhfūḍ bil Iḍāfah", 107], [1, "Diskusi Antar Kelompok", 110], [1, "Teks Bacaan", 111], [1, "Latihan Bab III (QR Code)", 116], [0, "Profil Pengembang", 117]];
 const $=s=>document.querySelector(s),book=$('#book');
 const src=p=>`pages/p-${String(p).padStart(3,'0')}.jpg`;
 let two=true,view=1,busy=false;            // view = halaman yang sedang tampil (kiri pada mode 2 halaman)
 const spreadOf=p=>two?(p<=1?[null,1]:(p%2?[p-1,p]:[p,p+1<=N?p+1:null])):[p];
 function pageHTML(p){if(!p)return'';
- return `<img src="${src(p)}" alt="Halaman ${p}" draggable="false">`+(LINKS[p]||[]).map(([x,y,w,h,t])=>`<a class="hot" style="left:${x*100}%;top:${y*100}%;width:${w*100}%;height:${h*100}%" ${typeof t==='number'?`href="#p=${t}" data-go="${t}"`:`href="${t}" target="_blank" rel="noopener"`} title="${typeof t==='number'?'Ke halaman '+t:'Buka latihan'}"></a>`).join('')}
+ return `<img src="${src(p)}" alt="Halaman ${p}" draggable="false">`+(LINKS[p]||[]).map(([x,y,w,h,t])=>`<a class="hot" style="left:${x*100}%;top:${y*100}%;width:${w*100}%;height:${h*100}%" ${typeof t==='number'?`href="#p=${t}" data-go="${t}"`:/^LAT\d$/.test(t)?`href="../?bab=${t[3]}" data-lat="${t[3]}"`:`href="${t}" target="_blank" rel="noopener"`} title="${typeof t==='number'?'Ke halaman '+t:'Buka latihan'}"></a>`).join('')}
 function slot(cls,p){const d=document.createElement('div');d.className='slot '+cls+(p?'':' empty');d.innerHTML=pageHTML(p);d.dataset.p=p||'';return d}
 function size(){
  const W=innerWidth-(innerWidth>720?130:16),H=innerHeight-56-24;
@@ -113,14 +118,14 @@ $('#pin').addEventListener('change',e=>{go(parseInt(e.target.value)||1);e.target
 $('#pin').addEventListener('focus',e=>e.target.select());
 book.addEventListener('click',e=>{
  const h=e.target.closest('.hot');
- if(h){if(h.dataset.go){e.preventDefault();go(+h.dataset.go)}return}
+ if(h){if(h.dataset.go){e.preventDefault();go(+h.dataset.go)}else if(h.dataset.lat){e.preventDefault();openLat(+h.dataset.lat)}return}
  const sl=e.target.closest('.slot');if(!sl)return;
  if(two)sl.classList.contains('l')?prev():next();
  else (e.clientX-book.getBoundingClientRect().left<book.clientWidth/3)?prev():next();
 });
-addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if($('#modal').classList.contains('show')&&e.key!=='Escape')return;
  if(e.key==='ArrowRight'||e.key==='PageDown')next();else if(e.key==='ArrowLeft'||e.key==='PageUp')prev();
- else if(e.key==='Home')go(1);else if(e.key==='End')go(N);else if(e.key==='Escape')menu(false)});
+ else if(e.key==='Home')go(1);else if(e.key==='End')go(N);else if(e.key==='Escape'){menu(false);closeLat()}});
 let sx=null;$('#stage').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
 $('#stage').addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>50)d<0?next():prev()});
 // daftar isi
@@ -128,9 +133,14 @@ const toc=$('#toc');TOC.forEach(([lv,t,p])=>{const a=document.createElement('a')
 const menu=o=>{toc.classList.toggle('open',o);$('#scrim').classList.toggle('show',o)};
 $('#menu').onclick=()=>menu(!toc.classList.contains('open'));$('#scrim').onclick=()=>menu(false);
 $('#fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+const BABN=['','Bab I – Marfū‘ātul Asmā’','Bab II – Manṣūbātul Asmā’','Bab III – Makhfūḍātul Asmā’'];
+function openLat(n){$('#mf').src='../?bab='+n;$('#mt').textContent='Latihan '+BABN[n];$('#modal').classList.add('show');$('#mx').focus()}
+function closeLat(){$('#modal').classList.remove('show');$('#mf').src='about:blank'}
+$('#mx').onclick=closeLat;$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeLat()});
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{size();draw()},120)});
 const hp=parseInt((location.hash.match(/p=(\d+)/)||[])[1]);view=hp>=1&&hp<=N?hp:1;
 size();draw();
+addEventListener('hashchange',()=>{const n=parseInt((location.hash.match(/p=(\d+)/)||[])[1]);if(n&&!spreadOf(view).includes(n))go(n)});
 }
 </script>
 </body></html>
