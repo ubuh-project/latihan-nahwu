@@ -29,6 +29,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 .lock{color:var(--mut);font-size:14px}
 .dalil{margin-top:14px;padding:14px;border-radius:12px;background:color-mix(in srgb,var(--acc) 10%,transparent);border-inline-start:4px solid var(--acc)}
 .dalil .ar{font-size:24px;margin:4px 0;line-height:1.8}
+.dalil .src{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--acc);margin-top:12px}
+.dalil .dtr{font-style:italic;color:var(--mut);font-size:14.5px;text-align:center;line-height:1.5}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
 .primary{background:var(--pri);color:#fff;border-color:var(--pri);font-weight:600}
 .babs{display:grid;gap:10px;margin-top:14px}.babs button{text-align:start;padding:12px 16px;min-height:60px}.babs small{display:block;color:var(--mut)}
@@ -66,31 +68,56 @@ const K=[['Fā‘il',0],['Nā’ibul fā‘il',0],['Mubtada’',0],['Khabar',0],
  ['Majrūr oleh huruf jar',2],['Muḍāf ilaih',2]];
 const T=['Ḍammah','Wawu','Alif','Fatḥah','Kasrah','Ya’'];
 const A=['Isim mufrad','Jamak taksir','Jamak muannaṡ sālim','Jamak mużakkar sālim','Isim muṡannā','Asmā’ul khamsah','Isim ghairu munṣarif'];
+// Dalil: [Al-Ājurrūmiyyah, terjemah, Alfiyah Ibnu Mālik, terjemah]
 const D={
-fail:'الفَاعِلُ هُوَ الاسْمُ المَرْفُوعُ المَذْكُورُ قَبْلَهُ فِعْلُهُ',
-naib:'وَهُوَ الاسْمُ المَرْفُوعُ الَّذِي لَمْ يُذْكَرْ مَعَهُ فَاعِلُهُ',
-mub:'المُبْتَدَأُ هُوَ الاسْمُ المَرْفُوعُ العَارِي عَنِ العَوَامِلِ اللَّفْظِيَّةِ',
-khb:'وَالخَبَرُ هُوَ الاسْمُ المَرْفُوعُ المُسْنَدُ إِلَيْهِ',
-kana:'كَانَ وَأَخَوَاتُهَا فَإِنَّهَا تَرْفَعُ الاسْمَ وَتَنْصِبُ الخَبَرَ',
-inna:'وَأَمَّا إِنَّ وَأَخَوَاتُهَا فَإِنَّهَا تَنْصِبُ الاسْمَ وَتَرْفَعُ الخَبَرَ',
-nat:'النَّعْتُ تَابِعٌ لِلْمَنْعُوتِ فِي رَفْعِهِ وَنَصْبِهِ وَخَفْضِهِ وَتَعْرِيفِهِ وَتَنْكِيرِهِ',
-atf:'فَإِنْ عَطَفْتَ عَلَى مَرْفُوعٍ رَفَعْتَ، أَوْ عَلَى مَنْصُوبٍ نَصَبْتَ، أَوْ عَلَى مَخْفُوضٍ خَفَضْتَ',
-tkd:'التَّوْكِيدُ تَابِعٌ لِلْمُؤَكَّدِ فِي رَفْعِهِ وَنَصْبِهِ وَخَفْضِهِ وَتَعْرِيفِهِ',
-bdl:'إِذَا أُبْدِلَ اسْمٌ مِنِ اسْمٍ أَوْ فِعْلٌ مِنْ فِعْلٍ تَبِعَهُ فِي جَمِيعِ إِعْرَابِهِ',
-mf:'وَهُوَ الاسْمُ المَنْصُوبُ الَّذِي يَقَعُ بِهِ الفِعْلُ',
-msd:'المَصْدَرُ هُوَ الاسْمُ المَنْصُوبُ الَّذِي يَجِيءُ ثَالِثًا فِي تَصْرِيفِ الفِعْلِ',
-zmn:'ظَرْفُ الزَّمَانِ هُوَ اسْمُ الزَّمَانِ المَنْصُوبُ بِتَقْدِيرِ «فِي»',
-mkn:'ظَرْفُ المَكَانِ هُوَ اسْمُ المَكَانِ المَنْصُوبُ بِتَقْدِيرِ «فِي»',
-hal:'الحَالُ هُوَ الاسْمُ المَنْصُوبُ المُفَسِّرُ لِمَا انْبَهَمَ مِنَ الهَيْئَاتِ',
-tmy:'التَّمْيِيزُ هُوَ الاسْمُ المَنْصُوبُ المُفَسِّرُ لِمَا انْبَهَمَ مِنَ الذَّوَاتِ',
-mst:'فَالمُسْتَثْنَى بِإِلَّا يُنْصَبُ إِذَا كَانَ الكَلَامُ تَامًّا مُوجَبًا',
-la:'اِعْلَمْ أَنَّ «لَا» تَنْصِبُ النَّكِرَاتِ بِغَيْرِ تَنْوِينٍ إِذَا بَاشَرَتِ النَّكِرَةَ وَلَمْ تَتَكَرَّرْ «لَا»',
-mnd:'المُنَادَى خَمْسَةُ أَنْوَاعٍ … وَالثَّلَاثَةُ البَاقِيَةُ مَنْصُوبَةٌ لَا غَيْرُ',
-ljl:'وَهُوَ الاسْمُ المَنْصُوبُ الَّذِي يُذْكَرُ بَيَانًا لِسَبَبِ وُقُوعِ الفِعْلِ',
-mah:'وَهُوَ الاسْمُ المَنْصُوبُ الَّذِي يُذْكَرُ لِبَيَانِ مَنْ فُعِلَ مَعَهُ الفِعْلُ',
-jar:'فَأَمَّا المَخْفُوضُ بِالحَرْفِ فَهُوَ مَا يُخْفَضُ بِمِنْ وَإِلَى وَعَنْ وَعَلَى وَفِي…',
-gms:'وَأَمَّا الفَتْحَةُ فَتَكُونُ عَلَامَةً لِلْخَفْضِ فِي الاسْمِ الَّذِي لَا يَنْصَرِفُ',
-idf:'وَأَمَّا مَا يُخْفَضُ بِالإِضَافَةِ فَنَحْوُ قَوْلِكَ: غُلَامُ زَيْدٍ'
+fail:['الفَاعِلُ هُوَ الاسْمُ المَرْفُوعُ المَذْكُورُ قَبْلَهُ فِعْلُهُ','Fā‘il adalah isim yang dibaca rafa‘ yang disebutkan sebelumnya fi‘il-nya.',
+ 'الفَاعِلُ الَّذِي كَمَرْفُوعَيْ أَتَى ۞ زَيْدٌ مُنِيرًا وَجْهُهُ نِعْمَ الفَتَى','Fā‘il adalah isim yang datang dalam keadaan marfū‘, seperti pada contoh: Zaid, wajahnya bercahaya. Sebaik-baik pemuda adalah dia.'],
+naib:['وَهُوَ الاسْمُ المَرْفُوعُ الَّذِي لَمْ يُذْكَرْ مَعَهُ فَاعِلُهُ','Ia adalah isim marfū‘ yang tidak disebutkan bersamanya fā‘il.',
+ 'يَنُوبُ مَفْعُولٌ بِهِ عَنْ فَاعِلِ ۞ فِيمَا لَهُ كَنِيلَ خَيْرُ نَائِلِ','Maf‘ūl bih menggantikan fā‘il dalam hal-hal yang menjadi ketetapan bagi fā‘il.'],
+mub:['المُبْتَدَأُ هُوَ الاسْمُ المَرْفُوعُ العَارِي عَنِ العَوَامِلِ اللَّفْظِيَّةِ','Mubtada’ adalah isim yang marfū‘ dan terbebas dari ‘āmil-‘āmil lafẓiyyah.',
+ 'وَرَفَعُوا مُبْتَدَأً بِالِابْتِدَا ۞ كَذَاكَ رَفْعُ خَبَرٍ بِالْمُبْتَدَا','Para ahli nahwu menetapkan mubtada’ marfū‘ karena ibtidā’, demikian pula khabar menjadi marfū‘ karena mubtada’.'],
+khb:['وَالخَبَرُ هُوَ الاسْمُ المَرْفُوعُ المُسْنَدُ إِلَيْهِ','Khabar adalah isim marfū‘ yang disandarkan kepada mubtada’.',
+ 'وَالْخَبَرُ الْجُزْءُ الْمُتِمُّ الْفَائِدَهْ ۞ كَاللهُ بَرٌّ وَالْأَيَادِي شَاهِدَهْ','Khabar adalah bagian yang menyempurnakan faedah (kalimat), seperti: Allah Maha Pemurah, dan nikmat-nikmat menjadi saksi.'],
+kana:['كَانَ وَأَخَوَاتُهَا فَإِنَّهَا تَرْفَعُ الاسْمَ وَتَنْصِبُ الخَبَرَ','Kāna dan saudara-saudaranya merafa‘kan isim dan menaṣabkan khabar.',
+ 'تَرْفَعُ كَانَ الْمُبْتَدَا اسْمًا وَالْخَبَرْ ۞ تَنْصِبُهُ كَكَانَ سَيِّدًا عُمَرْ','Kāna merafa‘kan mubtada’ sehingga menjadi isimnya, sedangkan khabar dinaṣabkannya, seperti: ‘Umar adalah seorang pemimpin.'],
+inna:['وَأَمَّا إِنَّ وَأَخَوَاتُهَا فَإِنَّهَا تَنْصِبُ الاسْمَ وَتَرْفَعُ الخَبَرَ','Adapun inna dan saudara-saudaranya menaṣabkan isim dan merafa‘kan khabar.',
+ 'لِإِنَّ أَنَّ لَيْتَ لَكِنَّ لَعَلّْ ۞ كَأَنَّ عَكْسُ مَا لِكَانَ مِنْ عَمَلْ','Inna, anna, laita, lākinna, la‘alla, dan ka’anna memiliki ‘amal kebalikan dari ‘amal kāna.'],
+nat:['النَّعْتُ تَابِعٌ لِلْمَنْعُوتِ فِي رَفْعِهِ وَنَصْبِهِ وَخَفْضِهِ وَتَعْرِيفِهِ وَتَنْكِيرِهِ','Na‘at mengikuti man‘ūt dalam rafa‘, naṣab, khafaḍ, ma‘rifah, dan nakirah.',
+ 'فَالنَّعْتُ تَابِعٌ مُتِمٌّ مَا سَبَقْ ۞ بِوَسْمِهِ أَوْ وَسْمِ مَا بِهِ اعْتَلَقْ','Na‘at adalah kata pengikut yang menyempurnakan kata sebelumnya melalui sifat kata tersebut atau sifat sesuatu yang berkaitan dengannya.'],
+atf:['فَإِنْ عَطَفْتَ عَلَى مَرْفُوعٍ رَفَعْتَ، أَوْ عَلَى مَنْصُوبٍ نَصَبْتَ، أَوْ عَلَى مَخْفُوضٍ خَفَضْتَ','Jika engkau meng-‘aṭaf-kan pada kata yang marfū‘, bacalah rafa‘; pada yang manṣūb, bacalah naṣab; dan pada yang makhfūḍ, bacalah jar.',
+ 'فَالْعَطْفُ مُطْلَقًا بِوَاوٍ ثُمَّ فَا ۞ حَتَّى أَمَ اوْ كَفِيكَ صِدْقٌ وَوَفَا','‘Aṭaf secara umum menggunakan wāw, ṡumma, fā’, ḥattā, am, dan aw, seperti: pada dirimu terdapat kejujuran dan kesetiaan.'],
+tkd:['التَّوْكِيدُ تَابِعٌ لِلْمُؤَكَّدِ فِي رَفْعِهِ وَنَصْبِهِ وَخَفْضِهِ وَتَعْرِيفِهِ','Taukīd mengikuti kata yang ditegaskan dalam rafa‘, naṣab, jar, dan ma‘rifah.',
+ 'وَكُلًّا اذْكُرْ فِي الشُّمُولِ وَكِلَا ۞ كِلْتَا جَمِيعًا بِالضَّمِيرِ مُوصَلَا','Gunakanlah kull untuk menunjukkan keseluruhan, serta kilā, kiltā, dan jamī‘, dengan menghubungkannya kepada ḍamīr.'],
+bdl:['إِذَا أُبْدِلَ اسْمٌ مِنِ اسْمٍ أَوْ فِعْلٌ مِنْ فِعْلٍ تَبِعَهُ فِي جَمِيعِ إِعْرَابِهِ','Apabila suatu isim digantikan dari isim, atau fi‘il dari fi‘il, maka ia mengikuti seluruh i‘rābnya.',
+ 'مُطَابِقًا أَوْ بَعْضًا أَوْ مَا يَشْتَمِلْ ۞ عَلَيْهِ يُلْفَى أَوْ كَمَعْطُوفٍ بِبَلْ','Badal dapat berupa kata yang sama dengan sebelumnya, sebagian darinya, sesuatu yang berhubungan dengannya, atau seperti kata yang di-‘aṭaf-kan dengan bal.'],
+mf:['وَهُوَ الاسْمُ المَنْصُوبُ الَّذِي يَقَعُ بِهِ الفِعْلُ','Maf‘ūl bih adalah isim manṣūb yang menjadi sasaran pekerjaan.',
+ 'فَانْصِبْ بِهِ مَفْعُولَهُ إِنْ لَمْ يَنُبْ ۞ عَنْ فَاعِلٍ نَحْوُ تَدَبَّرْتُ الْكُتُبْ','Naṣabkanlah maf‘ūl bih dengan fi‘il tersebut apabila ia tidak menggantikan fā‘il, seperti: Aku menelaah kitab-kitab.'],
+msd:['المَصْدَرُ هُوَ الاسْمُ المَنْصُوبُ الَّذِي يَجِيءُ ثَالِثًا فِي تَصْرِيفِ الفِعْلِ','Maṣdar adalah isim manṣūb yang menempati urutan ketiga dalam taṣrīf fi‘il.',
+ 'تَوْكِيدًا اوْ نَوْعًا يُبِينُ أَوْ عَدَدْ ۞ كَسِرْتُ سَيْرَتَيْنِ سَيْرَ ذِي رَشَدْ','Maṣdar digunakan untuk menegaskan, menjelaskan jenis, atau menjelaskan jumlah pekerjaan.'],
+zmn:['ظَرْفُ الزَّمَانِ هُوَ اسْمُ الزَّمَانِ المَنْصُوبُ بِتَقْدِيرِ «فِي»','Ẓaraf zamān adalah isim waktu yang dibaca naṣab dengan memperkirakan makna fī.',
+ 'الظَّرْفُ وَقْتٌ أَوْ مَكَانٌ ضُمِّنَا ۞ فِي بِاطِّرَادٍ كَهُنَا امْكُثْ أَزْمُنَا','Ẓaraf adalah isim waktu atau tempat yang mengandung makna fī secara tetap.'],
+mkn:['ظَرْفُ المَكَانِ هُوَ اسْمُ المَكَانِ المَنْصُوبُ بِتَقْدِيرِ «فِي»','Ẓaraf makān adalah isim tempat yang dibaca naṣab dengan memperkirakan makna fī.',
+ 'الظَّرْفُ وَقْتٌ أَوْ مَكَانٌ ضُمِّنَا ۞ فِي بِاطِّرَادٍ كَهُنَا امْكُثْ أَزْمُنَا','Ẓaraf adalah isim waktu atau tempat yang mengandung makna fī secara tetap.'],
+hal:['الحَالُ هُوَ الاسْمُ المَنْصُوبُ المُفَسِّرُ لِمَا انْبَهَمَ مِنَ الهَيْئَاتِ','Ḥāl adalah isim manṣūb yang menjelaskan keadaan yang belum jelas.',
+ 'الْحَالُ وَصْفٌ فَضْلَةٌ مُنْتَصِبُ ۞ مُفْهِمُ فِي حَالٍ كَفَرْدًا أَذْهَبُ','Ḥāl adalah sifat tambahan yang dibaca naṣab dan menunjukkan keadaan, seperti: aku pergi sendirian.'],
+tmy:['التَّمْيِيزُ هُوَ الاسْمُ المَنْصُوبُ المُفَسِّرُ لِمَا انْبَهَمَ مِنَ الذَّوَاتِ','Tamyīz adalah isim manṣūb yang menjelaskan dzat yang masih samar.',
+ 'اسْمٌ بِمَعْنَى مِنْ مُبِينٌ نَكِرَهْ ۞ يُنْصَبُ تَمْيِيزًا بِمَا قَدْ فَسَّرَهْ','Tamyīz adalah isim nakirah bermakna min yang menjelaskan, dibaca naṣab oleh kata yang dijelaskannya.'],
+mst:['فَالمُسْتَثْنَى بِإِلَّا يُنْصَبُ إِذَا كَانَ الكَلَامُ تَامًّا مُوجَبًا','Mustaṡnā dengan illā dibaca naṣab apabila kalimatnya tām mūjab.',
+ 'مَا اسْتَثْنَتِ الَّا مَعْ تَمَامٍ يَنْتَصِبْ ۞ وَبَعْدَ نَفْيٍ اوْ كَنَفْيٍ انْتُخِبْ','Kata yang dikecualikan dengan illā dalam kalām tām dibaca naṣab; setelah nafī atau yang serupa nafī, dipilih itbā‘.'],
+la:['اِعْلَمْ أَنَّ «لَا» تَنْصِبُ النَّكِرَاتِ بِغَيْرِ تَنْوِينٍ إِذَا بَاشَرَتِ النَّكِرَةَ وَلَمْ تَتَكَرَّرْ «لَا»','Lā menaṣabkan isim nakirah tanpa tanwin jika langsung bertemu isim nakirah dan tidak berulang.',
+ 'عَمَلَ إِنَّ اجْعَلْ لِلَا فِي نَكِرَهْ ۞ مُفْرَدَةً جَاءَتْكَ أَوْ مُكَرَّرَهْ','Jadikanlah lā bekerja seperti inna pada isim nakirah, baik datang satu kali maupun berulang.'],
+mnd:['المُنَادَى خَمْسَةُ أَنْوَاعٍ … وَالثَّلَاثَةُ البَاقِيَةُ مَنْصُوبَةٌ لَا غَيْرُ','Munādā ada lima macam … dan tiga jenis sisanya (nakirah ghair maqṣūdah, muḍāf, syibh muḍāf) dibaca naṣab.',
+ 'وَالْمُفْرَدَ الْمَنْكُورَ وَالْمُضَافَا ۞ وَشِبْهَهُ انْصِبْ عَادِمًا خِلَافَا','Isim nakirah yang tidak dituju, isim muḍāf, dan yang menyerupainya, naṣabkanlah tanpa perbedaan pendapat.'],
+ljl:['وَهُوَ الاسْمُ المَنْصُوبُ الَّذِي يُذْكَرُ بَيَانًا لِسَبَبِ وُقُوعِ الفِعْلِ','Maf‘ūl li ajlih adalah isim manṣūb yang disebutkan untuk menjelaskan sebab terjadinya pekerjaan.',
+ 'يُنْصَبُ مَفْعُولًا لَهُ الْمَصْدَرُ إِنْ ۞ أَبَانَ تَعْلِيلًا كَجُدْ شُكْرًا وَدِنْ','Maṣdar dibaca naṣab sebagai maf‘ūl lahu apabila menunjukkan alasan suatu pekerjaan.'],
+mah:['وَهُوَ الاسْمُ المَنْصُوبُ الَّذِي يُذْكَرُ لِبَيَانِ مَنْ فُعِلَ مَعَهُ الفِعْلُ','Maf‘ūl ma‘ah adalah isim manṣūb yang menjelaskan sesuatu yang menyertai terjadinya pekerjaan.',
+ 'يُنْصَبُ تَالِي الْوَاوِ مَفْعُولًا مَعَهْ ۞ فِي نَحْوِ سِيرِي وَالطَّرِيقَ مُسْرِعَهْ','Isim setelah wāw dibaca naṣab sebagai maf‘ūl ma‘ah, seperti: Berjalanlah bersama jalan itu dengan cepat.'],
+jar:['فَأَمَّا المَخْفُوضُ بِالحَرْفِ فَهُوَ مَا يُخْفَضُ بِمِنْ وَإِلَى وَعَنْ وَعَلَى وَفِي…','Isim yang dijarkan oleh huruf adalah isim yang didahului min, ilā, ‘an, ‘alā, fī, dan seterusnya.',
+ 'هَاكَ حُرُوفَ الْجَرِّ وَهْيَ مِنْ إِلَى ۞ حَتَّى خَلَا حَاشَا عَدَا فِي عَنْ عَلَى','Inilah huruf-huruf jar: min, ilā, ḥattā, khalā, ḥāsyā, ‘adā, fī, ‘an, ‘alā, dan seterusnya.'],
+gms:['وَأَمَّا الفَتْحَةُ فَتَكُونُ عَلَامَةً لِلْخَفْضِ فِي الاسْمِ الَّذِي لَا يَنْصَرِفُ','Fatḥah menjadi tanda jar pada isim ghairu munṣarif.',
+ 'وَجُرَّ بِالْفَتْحَةِ مَا لَا يَنْصَرِفْ ۞ مَا لَمْ يُضَفْ أَوْ يَكُ بَعْدَ أَلْ رَدِفْ','Jarkanlah isim ghairu munṣarif dengan fatḥah, selama ia tidak di-iḍāfah-kan atau tidak didahului al.'],
+idf:['وَأَمَّا مَا يُخْفَضُ بِالإِضَافَةِ فَنَحْوُ قَوْلِكَ: غُلَامُ زَيْدٍ','Adapun isim yang dijarkan karena iḍāfah, contohnya: ghulāmu Zaidin.',
+ 'وَالثَّانِيَ اجْرُرْ وَانْوِ مِنْ أَوْ فِي إِذَا ۞ لَمْ يَصْلُحِ الَّا ذَاكَ وَاللَّامَ خُذَا','Jarkanlah isim kedua (muḍāf ilaih), dan perkirakan makna min atau fī bila sesuai; jika tidak, gunakan makna lām.']
 };
 // [bab (0/1/2), kalimat (kata sasaran di dalam []), arti, kata, i'rab, kedudukan, tanda, alasan tanda, dalil]
 const Q=[
@@ -189,7 +216,7 @@ function render(){
   if(s>cur&&cur!==-1){h+=`<div class="lock">Jawab langkah ${s} dulu.</div></div>`;return}
   h+=`<div class="opts">`+opts[s].map(o=>{let c='';if(ans[s]!==null){if(o===q[k])c='ok';else if(o===ans[s])c='no'}return `<button class="${c}" data-s="${s}" data-o="${o}" ${ans[s]!==null?'disabled':''}>${pool[o]}</button>`}).join('')+`</div></div>`;
  });
- if(cur===-1)h+=`<div class="dalil"><strong>5. Dasarnya (Al-Ājurrūmiyyah)</strong><div class="ar">${D[q[8]]}</div></div>`;
+ if(cur===-1){const d=D[q[8]];h+=`<div class="dalil"><strong>5. Dasarnya</strong><div class="src">Al-Ājurrūmiyyah</div><div class="ar">${d[0]}</div><div class="dtr">“${d[1]}”</div><div class="src">Alfiyah Ibnu Mālik</div><div class="ar">${d[2]}</div><div class="dtr">“${d[3]}”</div></div>`}
  h+=`<div class="nav"><span></span>${cur===-1?`<button class="primary" id="nx">${idx+1<list.length?'Soal berikutnya':'Lihat hasil'}</button>`:''}</div>`;
  app.innerHTML=h;
 }
