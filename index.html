@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Latihan Nahwu Tathbiqi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Figtree:wght@400;600;700&display=swap">
+<style>
+/* VOICE: tenang, akademik, seperti lembar latihan kitab
+   IDEA: kartu i'rab — satu kalimat, satu kata, empat langkah analisis
+   PICTURE: kalimat Arab besar dengan kata sasaran disorot
+   COLOUR: kertas hangat putih, hijau tinta tua, aksen kunyit
+   TYPE/LAYOUT: Amiri untuk Arab, Figtree untuk teks; satu kolom */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#14181a);--card:light-dark(#fff,#1d2326);--ink:light-dark(#1b2421,#e9ece8);--mut:light-dark(#5b6661,#9aa6a1);--pri:light-dark(#1f5c4a,#7fd0b3);--acc:light-dark(#c98a12,#f0b84a);--ok:light-dark(#1f7a4d,#6fd69f);--bad:light-dark(#b23a2e,#ff8a7d);--line:light-dark(#e3e0d6,#2c3438)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:780px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,14px)}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.08;margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--mut);margin:0 0 20px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.prog{flex:1;height:8px;background:var(--line);border-radius:9px;overflow:hidden;min-width:120px}.prog i{display:block;height:100%;background:var(--pri);transition:width .3s}
+select,button{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,28px)}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--pri);background:color-mix(in srgb,var(--pri) 12%,transparent);padding:3px 10px;border-radius:20px}
+.ar{font-family:Amiri,serif;direction:rtl;text-align:center;font-size:clamp(30px,6vw,44px);line-height:1.9;margin:14px 0 2px}
+.ar b{color:var(--acc);border-bottom:3px solid var(--acc)}
+.tr{text-align:center;color:var(--mut);font-style:italic;margin:0 0 6px}
+.target{text-align:center;font-size:15px;margin-bottom:16px}.target span{font-family:Amiri,serif;font-size:24px;color:var(--acc)}
+.step{border-top:1px solid var(--line);padding:14px 0}
+.q{font-weight:700;margin-bottom:8px}.q small{color:var(--mut);font-weight:400}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.opts button{text-align:start;min-height:46px}
+.opts button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card));font-weight:600}
+.opts button.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.opts button:disabled{cursor:default}
+.lock{color:var(--mut);font-size:14px}
+.dalil{margin-top:14px;padding:14px;border-radius:12px;background:color-mix(in srgb,var(--acc) 10%,transparent);border-inline-start:4px solid var(--acc)}
+.dalil .ar{font-size:24px;margin:4px 0;line-height:1.8}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.primary{background:var(--pri);color:var(--bg);border-color:var(--pri);font-weight:600}
+table{width:100%;border-collapse:collapse;margin:12px 0}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:start}td.n{text-align:end;font-variant-numeric:tabular-nums}
+.big{font-size:clamp(40px,8vw,64px);font-weight:700;color:var(--pri);line-height:1}
+@media(prefers-reduced-motion:reduce){.prog i{transition:none}}
+</style></head><body>
+<div class="wrap">
+<h1>Latihan Nahwu Tathbiqi</h1>
+<p class="sub">Analisis kata yang disorot melalui empat langkah seperti di e-modul: apa i‘rabnya, mengapa, apa tandanya, dan mengapa tanda itu. Dasar (dalil) muncul setelah keempat langkah dijawab.</p>
+<div class="bar"><select id="bab" aria-label="Pilih bab"></select><div class="prog"><i id="pg"></i></div><span id="cnt"></span></div>
+<div id="app" class="card"></div>
+</div>
+<script>
+{
+const I=['Rafa‘','Nashab','Jar / Khafdh'];
+const K=['Fa‘il','Na’ibul fa‘il','Mubtada’','Khabar','Isim kana','Khabar inna','Fi‘il mudhari‘ tidak didahului nashib/jazim','Maf‘ul bih','Fi‘il mudhari‘ didahului nashib','Maf‘ul muthlaq (mashdar)','Zharaf zaman','Hal','Tamyiz','Mustatsna dengan إلّا','Khabar kana','Isim inna','Majrur oleh huruf jar','Mudhaf ilaih','Na‘at (tabi‘)','Ma‘thuf (tabi‘)'];
+const T=['Dhammah','Wawu','Alif','Tsubut nun','Fathah','Kasrah','Ya’'];
+const A=['Isim mufrad','Jamak taksir','Jamak muannats salim','Jamak mudzakkar salim','Isim mutsanna','Asma’ul khamsah','Af‘alul khamsah','Fi‘il mudhari‘ tidak bersambung apa pun','Isim ghairu munsharif'];
+const D={
+fail:'الفَاعِلُ هُوَ الاسْمُ المَرْفُوعُ المَذْكُورُ قَبْلَهُ فِعْلُهُ',
+naib:'يَنُوبُ مَفْعُولٌ بِهِ عَنْ فَاعِلِ',
+mub:'وَرَفَعُوا مُبْتَدَأً بِالِابْتِدَا * كَذَاكَ رَفْعُ خَبَرٍ بِالمُبْتَدَا',
+kana:'تَرْفَعُ كَانَ المُبْتَدَا اسْمًا وَالخَبَرْ * تَنْصِبُهُ',
+inna:'لِإِنَّ أَنَّ لَيْتَ لَكِنَّ لَعَلّْ * كَأَنَّ عَكْسُ مَا لِكَانَ مِنْ عَمَلْ',
+mudh:'وَأَمَّا النُّونُ فَتَكُونُ عَلَامَةً لِلرَّفْعِ فِي الفِعْلِ المُضَارِعِ إِذَا اتَّصَلَ بِهِ ضَمِيرُ تَثْنِيَةٍ أَوْ ضَمِيرُ جَمْعٍ أَوْ ضَمِيرُ المُؤَنَّثَةِ المُخَاطَبَةِ',
+mf:'المَفْعُولُ بِهِ هُوَ الاسْمُ المَنْصُوبُ الَّذِي يَقَعُ بِهِ الفِعْلُ',
+nsb:'فَالنَّوَاصِبُ عَشَرَةٌ وَهِيَ: أَنْ، وَلَنْ، وَإِذَنْ، وَكَيْ...',
+msd:'المَصْدَرُ هُوَ الاسْمُ المَنْصُوبُ الَّذِي يَجِيءُ ثَالِثًا فِي تَصْرِيفِ الفِعْلِ',
+zrf:'ظَرْفُ الزَّمَانِ هُوَ اسْمُ الزَّمَانِ المَنْصُوبُ بِتَقْدِيرِ «فِي»',
+hal:'الحَالُ هُوَ الاسْمُ المَنْصُوبُ المُفَسِّرُ لِمَا انْبَهَمَ مِنَ الهَيْئَاتِ',
+tmy:'التَّمْيِيزُ هُوَ الاسْمُ المَنْصُوبُ المُفَسِّرُ لِمَا انْبَهَمَ مِنَ الذَّوَاتِ',
+mst:'فَالمُسْتَثْنَى بِإِلَّا يُنْصَبُ إِذَا كَانَ الكَلَامُ تَامًّا مُوجَبًا',
+jar:'فَأَمَّا المَخْفُوضُ بِالحَرْفِ فَهُوَ مَا يُخْفَضُ بِمِنْ وَإِلَى وَعَنْ وَعَلَى وَفِي...',
+gms:'وَأَمَّا الفَتْحَةُ فَتَكُونُ عَلَامَةً لِلْخَفْضِ فِي الاسْمِ الَّذِي لَا يَنْصَرِفُ',
+idf:'وَالثَّانِيَ اجْرُرْ وَانْوِ مِنْ أَوْ فِي إِذَا...',
+nat:'النَّعْتُ تَابِعٌ لِلْمَنْعُوتِ فِي رَفْعِهِ وَنَصْبِهِ وَخَفْضِهِ وَتَعْرِيفِهِ وَتَنْكِيرِهِ',
+atf:'فَإِنْ عَطَفْتَ عَلَى مَرْفُوعٍ رَفَعْتَ، أَوْ عَلَى مَنْصُوبٍ نَصَبْتَ...'
+};
+// [bab, kalimat (kata sasaran di dalam []), arti, kata, i'rab, kedudukan, tanda, alasan tanda, dalil, sumber]
+const Q=[
+['Bab I – Marfū‘ātul Asmā’','قَرَأَتِ [الطَّالِبَةُ] الكِتَابَ','Mahasiswi telah membaca buku','الطَّالِبَةُ',0,0,0,0,'fail','Al-Ājurrūmiyyah'],
+['Bab I – Marfū‘ātul Asmā’','نَجَحَ [المُسْلِمُونَ] فِي الامْتِحَانِ','Kaum muslimin lulus dalam ujian','المُسْلِمُونَ',0,0,1,3,'fail','Al-Ājurrūmiyyah'],
+['Bab I – Marfū‘ātul Asmā’','كُتِبَ [الدَّرْسُ] عَلَى السَّبُّورَةِ','Pelajaran itu ditulis di papan tulis','الدَّرْسُ',0,1,0,0,'naib','Alfiyah'],
+['Bab I – Marfū‘ātul Asmā’','[الطَّالِبَانِ] مُجْتَهِدَانِ','Dua mahasiswa itu rajin','الطَّالِبَانِ',0,2,2,4,'mub','Alfiyah'],
+['Bab I – Marfū‘ātul Asmā’','المُعَلِّمَاتُ [حَاضِرَاتٌ]','Para guru perempuan itu hadir','حَاضِرَاتٌ',0,3,0,2,'mub','Alfiyah'],
+['Bab I – Marfū‘ātul Asmā’','كَانَ [أَبُوكَ] كَرِيمًا','Ayahmu dahulu orang yang mulia','أَبُوكَ',0,4,1,5,'kana','Alfiyah'],
+['Bab I – Marfū‘ātul Asmā’','إِنَّ الأُسْتَاذَ [عَالِمٌ]','Sesungguhnya ustadz itu berilmu','عَالِمٌ',0,5,0,0,'inna','Alfiyah'],
+['Bab I – Marfū‘ātul Asmā’','الطُّلَّابُ [يَكْتُبُونَ] الدَّرْسَ','Para mahasiswa sedang menulis pelajaran','يَكْتُبُونَ',0,6,3,6,'mudh','Al-Ājurrūmiyyah'],
+['Bab II – Manṣūbātul Asmā’','رَأَيْتُ [المُهَنْدِسِينَ] فِي المَصْنَعِ','Aku melihat para insinyur di pabrik','المُهَنْدِسِينَ',1,7,6,3,'mf','Al-Ājurrūmiyyah'],
+['Bab II – Manṣūbātul Asmā’','شَاهَدْتُ [الطَّالِبَاتِ] فِي المَكْتَبَةِ','Aku menyaksikan para mahasiswi di perpustakaan','الطَّالِبَاتِ',1,7,5,2,'mf','Al-Ājurrūmiyyah'],
+['Bab II – Manṣūbātul Asmā’','زُرْتُ [أَخَاكَ] أَمْسِ','Aku mengunjungi saudaramu kemarin','أَخَاكَ',1,7,2,5,'mf','Al-Ājurrūmiyyah'],
+['Bab II – Manṣūbātul Asmā’','لَنْ [يَذْهَبَ] زَيْدٌ إِلَى السُّوقِ','Zaid tidak akan pergi ke pasar','يَذْهَبَ',1,8,4,7,'nsb','Al-Ājurrūmiyyah'],
+['Bab II – Manṣūbātul Asmā’','ضَرَبْتُ الكُرَةَ [ضَرْبًا]','Aku benar-benar memukul bola itu','ضَرْبًا',1,9,4,0,'msd','Al-Ājurrūmiyyah'],
+['Bab II – Manṣūbātul Asmā’','صُمْتُ [يَوْمَ] الخَمِيسِ','Aku berpuasa pada hari Kamis','يَوْمَ',1,10,4,0,'zrf','Al-Ājurrūmiyyah'],
+['Bab II – Manṣūbātul Asmā’','جَاءَ زَيْدٌ [رَاكِبًا]','Zaid datang dalam keadaan berkendara','رَاكِبًا',1,11,4,0,'hal','Al-Ājurrūmiyyah'],
+['Bab II – Manṣūbātul Asmā’','اشْتَرَيْتُ عِشْرِينَ [كِتَابًا]','Aku membeli dua puluh buku','كِتَابًا',1,12,4,0,'tmy','Al-Ājurrūmiyyah'],
+['Bab II – Manṣūbātul Asmā’','حَضَرَ الطُّلَّابُ إِلَّا [زَيْدًا]','Para mahasiswa hadir kecuali Zaid','زَيْدًا',1,13,4,0,'mst','Al-Ājurrūmiyyah'],
+['Bab II – Manṣūbātul Asmā’','كَانَ الجَوُّ [بَارِدًا]','Cuaca dahulu dingin','بَارِدًا',1,14,4,0,'kana','Alfiyah'],
+['Bab II – Manṣūbātul Asmā’','إِنَّ [المُسْلِمِينَ] صَادِقُونَ','Sesungguhnya kaum muslimin itu jujur','المُسْلِمِينَ',1,15,6,3,'inna','Alfiyah'],
+['Bab III – Makhfūḍātul Asmā’','ذَهَبْتُ إِلَى [المَسْجِدِ]','Aku pergi ke masjid','المَسْجِدِ',2,16,5,0,'jar','Al-Ājurrūmiyyah'],
+['Bab III – Makhfūḍātul Asmā’','سَلَّمْتُ عَلَى [المُعَلِّمَيْنِ]','Aku memberi salam kepada dua guru','المُعَلِّمَيْنِ',2,16,6,4,'jar','Al-Ājurrūmiyyah'],
+['Bab III – Makhfūḍātul Asmā’','مَرَرْتُ بِـ[أَحْمَدَ]','Aku berjalan melewati Ahmad','أَحْمَدَ',2,16,4,8,'gms','Al-Ājurrūmiyyah'],
+['Bab III – Makhfūḍātul Asmā’','حَفِظْتُ دَرْسَ [النَّحْوِ]','Aku menghafalkan pelajaran nahwu','النَّحْوِ',2,17,5,0,'idf','Alfiyah'],
+['Bab III – Makhfūḍātul Asmā’','قَرَأْتُ كُتُبَ [العُلَمَاءِ]','Aku membaca kitab-kitab para ulama','العُلَمَاءِ',2,17,5,1,'idf','Alfiyah'],
+['Bab I – Marfū‘ātul Asmā’','جَاءَ الطَّالِبُ [المُجْتَهِدُ]','Mahasiswa yang rajin itu datang','المُجْتَهِدُ',0,18,0,0,'nat','Al-Ājurrūmiyyah'],
+['Bab II – Manṣūbātul Asmā’','رَأَيْتُ زَيْدًا وَ[عَمْرًا]','Aku melihat Zaid dan Amr','عَمْرًا',1,19,4,0,'atf','Al-Ājurrūmiyyah']
+];
+const STEPS=[['Apa i‘rabnya?',I,4],['Mengapa demikian? (kedudukannya)',K,5],['Tanda i‘rabnya menggunakan apa?',T,6],['Mengapa memakai tanda itu?',A,7]];
+const $=s=>document.querySelector(s),app=$('#app'),sel=$('#bab');
+const babs=['Semua bab',...new Set(Q.map(q=>q[0]))];
+sel.innerHTML=babs.map(b=>`<option>${b}</option>`).join('');
+const pb=+new URLSearchParams(location.search).get('bab');if(pb>=1&&pb<babs.length)sel.value=babs[pb];
+let list,idx,ans,opts,score;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function mkOpts(q){return STEPS.map(([,pool,k],s)=>{if(s===0)return [0,1,2];const c=q[k];return shuffle([c,...shuffle(pool.map((_,i)=>i).filter(i=>i!==c)).slice(0,3)])})}
+function start(){const b=sel.value;list=shuffle(Q.filter(q=>b==='Semua bab'||q[0]===b));idx=0;score=[0,0,0,0];load()}
+function load(){ans=[null,null,null,null];opts=mkOpts(list[idx]);render()}
+function render(){
+ const q=list[idx];$('#pg').style.width=(idx/list.length*100)+'%';$('#cnt').textContent=`Soal ${idx+1} dari ${list.length}`;
+ const sent=q[1].replace(/\[(.+?)\]/,'<b>$1</b>');
+ const cur=ans.findIndex(a=>a===null);
+ let h=`<span class="tag">${q[0]}</span><div class="ar">${sent}</div><p class="tr">“${q[2]}”</p><div class="target">Kata yang dianalisis: <span>${q[3]}</span></div>`;
+ STEPS.forEach(([t,pool,k],s)=>{
+  h+=`<div class="step"><div class="q">${s+1}. ${t}</div>`;
+  if(s>cur&&cur!==-1){h+=`<div class="lock">Jawab langkah ${s} dulu.</div></div>`;return}
+  h+=`<div class="opts">`+opts[s].map(o=>{let c='';if(ans[s]!==null){if(o===q[k])c='ok';else if(o===ans[s])c='no'}return `<button class="${c}" data-s="${s}" data-o="${o}" ${ans[s]!==null?'disabled':''}>${pool[o]}</button>`}).join('')+`</div></div>`;
+ });
+ if(cur===-1){h+=`<div class="dalil"><strong>5. Dasarnya (${q[9]})</strong><div class="ar">${D[q[8]]}</div></div>`}
+ h+=`<div class="nav"><button id="re">Ulang dari awal</button>${cur===-1?`<button class="primary" id="nx">${idx+1<list.length?'Soal berikutnya':'Lihat hasil'}</button>`:''}</div>`;
+ app.innerHTML=h;
+}
+function result(){
+ $('#pg').style.width='100%';$('#cnt').textContent='Selesai';
+ const n=list.length,tot=score.reduce((a,b)=>a+b,0);
+ app.innerHTML=`<div class="big">${Math.round(tot/(n*4)*100)}</div><p>Nilai akhir (0–100) dari ${n} soal × 4 analisis.</p><table><tr><th>Analisis</th><th style="text-align:end">Benar</th></tr>${STEPS.map((s,i)=>`<tr><td>${i+1}. ${s[0]}</td><td class="n">${score[i]} / ${n}</td></tr>`).join('')}</table><p class="sub">Analisis dengan skor terendah adalah bagian yang perlu dibaca ulang di e-modul.</p><div class="nav"><button class="primary" id="re">Coba lagi (soal diacak)</button></div>`;
+}
+app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='re'){start();return}
+ if(b.id==='nx'){idx++;idx<list.length?load():result();return}
+ const s=+b.dataset.s,o=+b.dataset.o;if(ans[s]!==null)return;ans[s]=o;if(o===list[idx][STEPS[s][2]])score[s]++;render()});
+sel.addEventListener('change',start);
+start();
+}
+</script>
+</body></html>
