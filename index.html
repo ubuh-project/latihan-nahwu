@@ -1,154 +1,254 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>E-Modul Nahwu Tathbiqi · Flipbook</title>
+<title>Latihan Nahwu Tathbiqi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Figtree:wght@400;600;700&display=swap">
 <style>
-:root{--teal:#016e7a;--teal2:#014f58;--bg:#0d2f33;--ink:#fff;--paper:#fff}
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#14181a);--card:light-dark(#fff,#1d2326);--ink:light-dark(#1b2421,#e9ece8);--mut:light-dark(#5b6661,#9aa6a1);--pri:light-dark(#016e7a,#7fd0d8);--acc:light-dark(#c98a12,#f0b84a);--ok:light-dark(#1f7a4d,#6fd69f);--bad:light-dark(#b23a2e,#ff8a7d);--line:light-dark(#e3e0d6,#2c3438)}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;background:radial-gradient(circle at 50% 40%,#13474d,var(--bg) 70%);color:var(--ink);font:15px/1.4 system-ui,"Segoe UI",sans-serif;overflow:hidden}
-header{position:fixed;inset:0 0 auto 0;height:56px;display:flex;align-items:center;gap:8px;padding:0 12px;background:var(--teal2);box-shadow:0 2px 10px #0006;z-index:20}
-header h1{font-size:15px;font-weight:600;margin:0 auto 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-button,.btn{font:inherit;color:#fff;background:#ffffff1a;border:1px solid #ffffff33;border-radius:9px;min-height:40px;min-width:40px;padding:0 12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
-button:hover,.btn:hover{background:#ffffff2e}button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid #f0b84a;outline-offset:2px}
-button:disabled{opacity:.35;cursor:default}
-.pg{display:flex;align-items:center;gap:6px;white-space:nowrap}
-.pg input{width:58px;min-height:40px;border-radius:9px;border:1px solid #ffffff55;background:#ffffff12;color:#fff;font:inherit;text-align:center}
-#stage{position:fixed;inset:56px 0 0 0;display:flex;align-items:center;justify-content:center;touch-action:pan-y}
-#book{position:relative;perspective:2600px}
-.slot,.leaf{position:absolute;top:0;height:100%;background:var(--paper)}
-.slot.l{left:0}.slot.r{right:0}.slot.empty{background:transparent;box-shadow:none!important}
-.slot{box-shadow:0 10px 40px #0008}
-.slot img,.face img{width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
-.slot.l::after{content:"";position:absolute;inset:0 0 0 auto;width:6%;background:linear-gradient(to left,#0003,#0000);pointer-events:none}
-.slot.r::after{content:"";position:absolute;inset:0 auto 0 0;width:6%;background:linear-gradient(to right,#0003,#0000);pointer-events:none}
-.one .slot::after{display:none}
-.hot{position:absolute;display:block;border-radius:4px;cursor:pointer;z-index:2}
-.hot:hover{background:#f0b84a33;outline:2px solid #f0b84a99}
-.leaf{transform-style:preserve-3d;z-index:5;background:transparent;transition:transform .7s cubic-bezier(.4,.1,.25,1)}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--paper);overflow:hidden}
-.face.back{transform:rotateY(180deg)}
-.face::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .7s;background:linear-gradient(to right,#0000 40%,#0004)}
-.turning .face::after{opacity:1}
-aside{position:fixed;top:56px;bottom:0;left:0;width:min(360px,88vw);background:#fff;color:#1f2a2c;z-index:30;transform:translateX(-102%);transition:transform .3s;overflow:auto;box-shadow:4px 0 20px #0006}
-aside.open{transform:none}
-aside h2{margin:0;padding:16px 18px;font-size:17px;color:var(--teal);border-bottom:1px solid #e3e8e8;position:sticky;top:0;background:#fff}
-aside a{display:flex;justify-content:space-between;gap:10px;padding:9px 18px;color:inherit;text-decoration:none;border-bottom:1px solid #f0f3f3}
-aside a:hover,aside a:focus-visible{background:#e6f2f3;outline:none}
-aside a.l0{font-weight:700;color:var(--teal);background:#f3f9f9}aside a.l1{padding-left:32px}aside a.l2{padding-left:48px;font-size:14px}
-aside a span:last-child{font-variant-numeric:tabular-nums;color:#5b6661}
-.scrim{position:fixed;inset:56px 0 0 0;background:#0006;z-index:25;display:none}.scrim.show{display:block}
-.side{position:fixed;top:50%;transform:translateY(-50%);z-index:10;min-height:56px;border-radius:50%;width:48px;background:#0005}
-#prev{left:10px}#next{right:10px}
-.lbl{display:inline}@media(max-width:720px){.lbl{display:none}header h1{display:none}.pg{margin-right:auto}.side{display:none}}
-@media(prefers-reduced-motion:reduce){.leaf,.face::after,aside{transition:none}}
-.modal{position:fixed;inset:0;z-index:50;background:#01262acc;display:none;align-items:center;justify-content:center;padding:16px}
-.modal.show{display:flex}.mbox{width:min(820px,100%);height:min(92vh,100%);background:#fbfaf6;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 60px #000a}
-.mhead{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 18px;background:#014f58;color:#fff;font-weight:600}.mhead span{margin-right:auto}
-.mbox iframe{flex:1;border:0;width:100%;background:#fbfaf6}
-.back{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:15;background:#ffb338;color:#01363c;border:0;font-weight:700;box-shadow:0 6px 20px #0007;border-radius:24px;padding:0 20px;min-height:44px;display:none}
-.back.show{display:inline-flex}.back:hover{background:#ffc35c}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:780px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,14px)}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.08;margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--mut);margin:0 0 20px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.prog{flex:1;height:8px;background:var(--line);border-radius:9px;overflow:hidden;min-width:120px}.prog i{display:block;height:100%;background:var(--pri);transition:width .3s}
+button{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,28px)}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--pri);background:color-mix(in srgb,var(--pri) 12%,transparent);padding:3px 10px;border-radius:20px}
+.ar{font-family:Amiri,serif;direction:rtl;text-align:center;font-size:clamp(30px,6vw,44px);line-height:1.9;margin:14px 0 2px}
+.ar b{color:var(--acc);border-bottom:3px solid var(--acc)}
+.tr{text-align:center;color:var(--mut);font-style:italic;margin:0 0 6px}
+.target{text-align:center;font-size:15px;margin-bottom:16px}.target span{font-family:Amiri,serif;font-size:24px;color:var(--acc)}
+.step{border-top:1px solid var(--line);padding:14px 0}
+.q{font-weight:700;margin-bottom:8px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.opts button{text-align:start;min-height:46px}
+.opts button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card));font-weight:600}
+.opts button.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.opts button:disabled{cursor:default}
+.lock{color:var(--mut);font-size:14px}
+.dalil{margin-top:14px;padding:14px;border-radius:12px;background:color-mix(in srgb,var(--acc) 10%,transparent);border-inline-start:4px solid var(--acc)}
+.dalil .ar{font-size:24px;margin:4px 0;line-height:1.8}
+.dalil .src{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--acc);margin-top:12px}
+.dalil .dtr{font-style:italic;color:var(--mut);font-size:14.5px;text-align:center;line-height:1.5}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+.primary{background:var(--pri);color:#fff;border-color:var(--pri);font-weight:600}
+.babs{display:grid;gap:10px;margin-top:14px}.babs button{text-align:start;padding:12px 16px;min-height:60px}.babs small{display:block;color:var(--mut)}
+.id label{display:block;font-weight:600;margin:12px 0 4px}
+.id input{width:100%;font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px}
+.err{color:var(--bad);font-size:14px;min-height:20px;margin:8px 0 0}
+.who{font-size:14px;color:var(--mut);margin:0 0 12px}
+table{width:100%;border-collapse:collapse;margin:12px 0}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:start}td.n{text-align:end;font-variant-numeric:tabular-nums}
+.big{font-size:clamp(40px,8vw,64px);font-weight:700;color:var(--pri);line-height:1}
+.send{font-size:14px;color:var(--mut)}.send.ok{color:var(--ok)}.send.bad{color:var(--bad)}
+@media(prefers-reduced-motion:reduce){.prog i{transition:none}}
 </style></head><body>
-<header>
-<button id="menu" aria-label="Daftar isi" title="Daftar isi">☰ <span class="lbl">Daftar Isi</span></button>
-<h1>E-Modul Nahwu Tathbiqi Berbasis Argument Driven Inquiry</h1>
-<button id="home" title="Ke halaman Daftar Isi">⌂ <span class="lbl">Hal. Daftar Isi</span></button>
-<div class="pg"><button id="tp" aria-label="Halaman sebelumnya">‹</button><input id="pin" inputmode="numeric" aria-label="Nomor halaman"><span id="tot"></span><button id="tn" aria-label="Halaman berikutnya">›</button></div>
-<button id="fs" aria-label="Layar penuh" title="Layar penuh">⛶</button>
-<a class="btn" href="E-Modul_Nahwu_Tathbiqi.pdf" download title="Unduh PDF">⬇ <span class="lbl">PDF</span></a>
-</header>
-<aside id="toc" aria-label="Daftar isi"><h2>Daftar Isi</h2></aside><div class="scrim" id="scrim"></div>
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Latihan"><div class="mbox"><div class="mhead"><span id="mt">Latihan</span><button id="mx">✕ Tutup</button></div><iframe id="mf" title="Latihan interaktif"></iframe></div></div>
-<button class="back" id="back"></button>
-<main id="stage"><button class="side" id="prev" aria-label="Halaman sebelumnya">‹</button><div id="book"></div><button class="side" id="next" aria-label="Halaman berikutnya">›</button></main>
+<div class="wrap">
+<h1>Latihan Nahwu Tathbiqi</h1>
+<p class="sub">Analisis kata yang disorot melalui empat langkah seperti di e-modul: apa i‘rābnya, mengapa, apa tandanya, dan mengapa memakai tanda itu. Dalil muncul setelah keempat langkah dijawab.</p>
+<p class="who" id="who"></p>
+<div class="bar" id="bar" hidden><div class="prog"><i id="pg"></i></div><span id="cnt"></span></div>
+<div id="app" class="card"></div>
+</div>
 <script>
 {
-const N=118,RATIO=1000/1415,LINKS={"2": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "3": [[0.4731, 0.9525, 0.0537, 0.038, 4]], "4": [[0.0672, 0.1906, 0.8657, 0.0255, 3], [0.0672, 0.2286, 0.8657, 0.0255, 6], [0.0672, 0.2665, 0.8657, 0.0255, 7], [0.0672, 0.3045, 0.8657, 0.0255, 9], [0.0672, 0.3283, 0.8657, 0.0243, 10], [0.0672, 0.3508, 0.8657, 0.0243, 21], [0.0672, 0.3734, 0.8657, 0.0243, 24], [0.0672, 0.396, 0.8657, 0.0243, 26], [0.0672, 0.4185, 0.8657, 0.0243, 31], [0.0672, 0.4411, 0.8657, 0.0243, 34], [0.0672, 0.4636, 0.8657, 0.0243, 36], [0.0672, 0.485, 0.8657, 0.0237, 37], [0.0672, 0.5058, 0.8657, 0.0237, 40], [0.0672, 0.5266, 0.8657, 0.0237, 46], [0.0672, 0.5473, 0.8657, 0.0237, 50], [0.0672, 0.5693, 0.8657, 0.0243, 53], [0.0672, 0.5919, 0.8657, 0.0243, 59], [0.0672, 0.6287, 0.8657, 0.0255, 60], [0.0672, 0.6524, 0.8657, 0.0243, 61], [0.0672, 0.675, 0.8657, 0.0243, 63], [0.0672, 0.6975, 0.8657, 0.0243, 67], [0.0672, 0.7201, 0.8657, 0.0243, 70], [0.0672, 0.7427, 0.8657, 0.0243, 72], [0.0672, 0.7652, 0.8657, 0.0243, 75], [0.0672, 0.7878, 0.8657, 0.0243, 81], [0.0672, 0.8103, 0.8657, 0.0243, 84], [0.0672, 0.8329, 0.8657, 0.0243, 89]], "5": [[0.0672, 0.1834, 0.8657, 0.0243, 91], [0.0672, 0.206, 0.8657, 0.0243, 93], [0.0672, 0.2286, 0.8657, 0.0243, 95], [0.0672, 0.2511, 0.8657, 0.0243, 99], [0.0672, 0.2737, 0.8657, 0.0243, 104], [0.0672, 0.3105, 0.8657, 0.0255, 105], [0.0672, 0.3342, 0.8657, 0.0243, 106], [0.0672, 0.3568, 0.8657, 0.0243, 108], [0.0672, 0.3793, 0.8657, 0.0243, 111], [0.0672, 0.4019, 0.8657, 0.0243, 112], [0.0672, 0.4245, 0.8657, 0.0243, 117], [0.0672, 0.4613, 0.8657, 0.0255, 118]], "6": [[0.4731, 0.9525, 0.0537, 0.038, 4]], "7": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "8": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "9": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "10": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "11": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "12": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "13": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "14": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "15": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "16": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "17": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "18": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "19": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "20": [[0.2191, 0.7111, 0.5404, 0.0446, "LAT1"], [0.4732, 0.9525, 0.0537, 0.038, 4]], "21": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "22": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "23": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "24": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "25": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "26": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "27": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "28": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "29": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "30": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "31": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "32": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "33": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "34": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "35": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "36": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "37": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "38": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "39": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "40": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "41": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "42": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "43": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "44": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "45": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "46": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "47": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "48": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "49": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "50": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "51": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "52": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "53": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "54": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "55": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "56": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "57": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "58": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "59": [[0.2191, 0.7111, 0.5404, 0.0446, "LAT1"], [0.4732, 0.9525, 0.0537, 0.038, 4]], "60": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "61": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "62": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "63": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "64": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "65": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "66": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "67": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "68": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "69": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "70": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "71": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "72": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "73": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "74": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "75": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "76": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "77": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "78": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "79": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "80": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "81": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "82": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "83": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "84": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "85": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "86": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "87": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "88": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "89": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "90": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "91": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "92": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "93": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "94": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "95": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "96": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "97": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "98": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "99": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "100": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "101": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "102": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "103": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "104": [[0.2191, 0.7111, 0.5404, 0.0446, "LAT2"], [0.4732, 0.9525, 0.0537, 0.038, 4]], "105": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "106": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "107": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "108": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "109": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "110": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "111": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "112": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "113": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "114": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "115": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "116": [[0.4732, 0.9525, 0.0537, 0.038, 4]], "117": [[0.1868, 0.5558, 0.6263, 0.0517, "LAT3"], [0.4731, 0.9525, 0.0537, 0.038, 4]], "118": [[0.4731, 0.9525, 0.0537, 0.038, 4]]},TOC=[[0, "Kata Pengantar", 3], [0, "Petunjuk Penggunaan E-Modul", 6], [0, "Peta Konsep I‘rāb", 7], [0, "BAB I · Marfū‘ātul Asmā’ (Isim yang Dibaca Rafa‘)", 9], [1, "Fā‘il", 10], [1, "Nā’ibul Fā‘il", 21], [1, "Mubtada’", 24], [1, "Khabar", 26], [1, "Isim Kāna & Saudara-saudaranya", 31], [1, "Khabar Inna & Saudara-saudaranya", 34], [1, "At-Tābi‘ lil Marfū‘", 36], [2, "Na‘at", 37], [2, "‘Aṭaf", 40], [2, "Taukīd", 46], [2, "Badal", 50], [1, "Tugas Kelompok", 53], [1, "Latihan Bab I (Interaktif)", 59], [0, "BAB II · Manṣūbātul Asmā’ (Isim yang Dibaca Naṣab)", 60], [1, "Maf‘ūl Bih", 61], [1, "Maf‘ūl Muṭlaq / Maṣdar", 63], [1, "Ẓaraf Zamān & Ẓaraf Makān", 67], [1, "Ḥāl", 70], [1, "Tamyīz", 72], [1, "Istiṡnā’", 75], [1, "Lā Nāfiyah lil Jinsi", 81], [1, "Munādā", 84], [1, "Khabar Kāna & Saudara-saudaranya", 89], [1, "Isim Inna & Saudara-saudaranya", 91], [1, "Maf‘ūl li Ajlih", 93], [1, "Maf‘ūl Ma‘ah", 95], [1, "Tugas Kelompok", 99], [1, "Latihan Bab II (Interaktif)", 104], [0, "BAB III · Makhfūḍātul Asmā’ (Isim yang Dibaca Jar)", 105], [1, "Makhfūḍ bil Ḥarf", 106], [1, "Makhfūḍ bil Iḍāfah", 108], [1, "Diskusi Antar Kelompok", 111], [1, "Teks Bacaan", 112], [1, "Latihan Bab III (Interaktif)", 117], [0, "Profil Pengembang", 118]];
-const $=s=>document.querySelector(s),book=$('#book');
-const src=p=>`pages/p-${String(p).padStart(3,'0')}.jpg`;
-let two=true,view=1,busy=false;            // view = halaman yang sedang tampil (kiri pada mode 2 halaman)
-const spreadOf=p=>two?(p<=1?[null,1]:(p%2?[p-1,p]:[p,p+1<=N?p+1:null])):[p];
-function pageHTML(p){if(!p)return'';
- return `<img src="${src(p)}" alt="Halaman ${p}" draggable="false">`+(LINKS[p]||[]).map(([x,y,w,h,t])=>`<a class="hot" style="left:${x*100}%;top:${y*100}%;width:${w*100}%;height:${h*100}%" ${typeof t==='number'?`href="#p=${t}" data-go="${t}"`:/^LAT\d$/.test(t)?`href="../?bab=${t[3]}" data-lat="${t[3]}"`:`href="${t}" target="_blank" rel="noopener"`} title="${typeof t==='number'?'Ke halaman '+t:'Buka latihan'}"></a>`).join('')}
-function slot(cls,p){const d=document.createElement('div');d.className='slot '+cls+(p?'':' empty');d.innerHTML=pageHTML(p);d.dataset.p=p||'';return d}
-function size(){
- const W=innerWidth-(innerWidth>720?130:16),H=innerHeight-56-24;
- two=innerWidth>=820&&innerWidth>innerHeight*0.95;
- const cols=two?2:1;let h=H,w=h*RATIO*cols;if(w>W){w=W;h=w/(RATIO*cols)}
- book.style.width=w+'px';book.style.height=h+'px';book.classList.toggle('one',!two);
+// Alamat Web App Google Apps Script (tempat nilai dikirim)
+const SHEET_URL='https://script.google.com/macros/s/AKfycbwl6xDyqH4DeIba8nznTNUVLp3Ynplbz5jvwu95zZvkBF2spIADLHjE-IjwUF7ET0ONFA/exec';
+
+const BAB=[
+ {nama:'Bab I – Marfū‘ātul Asmā’',ket:'Isim-isim yang dibaca rafa‘'},
+ {nama:'Bab II – Manṣūbātul Asmā’',ket:'Isim-isim yang dibaca naṣab'},
+ {nama:'Bab III – Makhfūḍātul Asmā’',ket:'Isim-isim yang dibaca jar'}];
+const I=['Rafa‘','Naṣab','Jar / Khafḍ'];
+// [nama kedudukan, kelompok i'rab (0 rafa', 1 nashab, 2 jar, 9 tabi')]
+const K=[['Fā‘il',0],['Nā’ibul fā‘il',0],['Mubtada’',0],['Khabar',0],['Isim kāna & saudaranya',0],['Khabar inna & saudaranya',0],
+ ['Na‘at (tābi‘)',9],['Ma‘ṭūf (tābi‘)',9],['Taukīd (tābi‘)',9],['Badal (tābi‘)',9],
+ ['Maf‘ūl bih',1],['Maf‘ūl muṭlaq (maṣdar)',1],['Ẓaraf zamān',1],['Ẓaraf makān',1],['Ḥāl',1],['Tamyīz',1],['Mustaṡnā',1],
+ ['Isim lā nāfiyah lil jinsi',1],['Munādā',1],['Khabar kāna & saudaranya',1],['Isim inna & saudaranya',1],['Maf‘ūl li ajlih',1],['Maf‘ūl ma‘ah',1],
+ ['Majrūr oleh huruf jar',2],['Muḍāf ilaih',2]];
+const T=['Ḍammah','Wawu','Alif','Fatḥah','Kasrah','Ya’'];
+const A=['Isim mufrad','Jamak taksir','Jamak muannaṡ sālim','Jamak mużakkar sālim','Isim muṡannā','Asmā’ul khamsah','Isim ghairu munṣarif'];
+// Dalil: [Al-Ājurrūmiyyah, terjemah, Alfiyah Ibnu Mālik, terjemah]
+const D={
+fail:['الفَاعِلُ هُوَ الاسْمُ المَرْفُوعُ المَذْكُورُ قَبْلَهُ فِعْلُهُ','Fā‘il adalah isim yang dibaca rafa‘ yang disebutkan sebelumnya fi‘il-nya.',
+ 'الفَاعِلُ الَّذِي كَمَرْفُوعَيْ أَتَى ۞ زَيْدٌ مُنِيرًا وَجْهُهُ نِعْمَ الفَتَى','Fā‘il adalah isim yang datang dalam keadaan marfū‘, seperti pada contoh: Zaid, wajahnya bercahaya. Sebaik-baik pemuda adalah dia.'],
+naib:['وَهُوَ الاسْمُ المَرْفُوعُ الَّذِي لَمْ يُذْكَرْ مَعَهُ فَاعِلُهُ','Ia adalah isim marfū‘ yang tidak disebutkan bersamanya fā‘il.',
+ 'يَنُوبُ مَفْعُولٌ بِهِ عَنْ فَاعِلِ ۞ فِيمَا لَهُ كَنِيلَ خَيْرُ نَائِلِ','Maf‘ūl bih menggantikan fā‘il dalam hal-hal yang menjadi ketetapan bagi fā‘il.'],
+mub:['المُبْتَدَأُ هُوَ الاسْمُ المَرْفُوعُ العَارِي عَنِ العَوَامِلِ اللَّفْظِيَّةِ','Mubtada’ adalah isim yang marfū‘ dan terbebas dari ‘āmil-‘āmil lafẓiyyah.',
+ 'وَرَفَعُوا مُبْتَدَأً بِالِابْتِدَا ۞ كَذَاكَ رَفْعُ خَبَرٍ بِالْمُبْتَدَا','Para ahli nahwu menetapkan mubtada’ marfū‘ karena ibtidā’, demikian pula khabar menjadi marfū‘ karena mubtada’.'],
+khb:['وَالخَبَرُ هُوَ الاسْمُ المَرْفُوعُ المُسْنَدُ إِلَيْهِ','Khabar adalah isim marfū‘ yang disandarkan kepada mubtada’.',
+ 'وَالْخَبَرُ الْجُزْءُ الْمُتِمُّ الْفَائِدَهْ ۞ كَاللهُ بَرٌّ وَالْأَيَادِي شَاهِدَهْ','Khabar adalah bagian yang menyempurnakan faedah (kalimat), seperti: Allah Maha Pemurah, dan nikmat-nikmat menjadi saksi.'],
+kana:['كَانَ وَأَخَوَاتُهَا فَإِنَّهَا تَرْفَعُ الاسْمَ وَتَنْصِبُ الخَبَرَ','Kāna dan saudara-saudaranya merafa‘kan isim dan menaṣabkan khabar.',
+ 'تَرْفَعُ كَانَ الْمُبْتَدَا اسْمًا وَالْخَبَرْ ۞ تَنْصِبُهُ كَكَانَ سَيِّدًا عُمَرْ','Kāna merafa‘kan mubtada’ sehingga menjadi isimnya, sedangkan khabar dinaṣabkannya, seperti: ‘Umar adalah seorang pemimpin.'],
+inna:['وَأَمَّا إِنَّ وَأَخَوَاتُهَا فَإِنَّهَا تَنْصِبُ الاسْمَ وَتَرْفَعُ الخَبَرَ','Adapun inna dan saudara-saudaranya menaṣabkan isim dan merafa‘kan khabar.',
+ 'لِإِنَّ أَنَّ لَيْتَ لَكِنَّ لَعَلّْ ۞ كَأَنَّ عَكْسُ مَا لِكَانَ مِنْ عَمَلْ','Inna, anna, laita, lākinna, la‘alla, dan ka’anna memiliki ‘amal kebalikan dari ‘amal kāna.'],
+nat:['النَّعْتُ تَابِعٌ لِلْمَنْعُوتِ فِي رَفْعِهِ وَنَصْبِهِ وَخَفْضِهِ وَتَعْرِيفِهِ وَتَنْكِيرِهِ','Na‘at mengikuti man‘ūt dalam rafa‘, naṣab, khafaḍ, ma‘rifah, dan nakirah.',
+ 'فَالنَّعْتُ تَابِعٌ مُتِمٌّ مَا سَبَقْ ۞ بِوَسْمِهِ أَوْ وَسْمِ مَا بِهِ اعْتَلَقْ','Na‘at adalah kata pengikut yang menyempurnakan kata sebelumnya melalui sifat kata tersebut atau sifat sesuatu yang berkaitan dengannya.'],
+atf:['فَإِنْ عَطَفْتَ عَلَى مَرْفُوعٍ رَفَعْتَ، أَوْ عَلَى مَنْصُوبٍ نَصَبْتَ، أَوْ عَلَى مَخْفُوضٍ خَفَضْتَ','Jika engkau meng-‘aṭaf-kan pada kata yang marfū‘, bacalah rafa‘; pada yang manṣūb, bacalah naṣab; dan pada yang makhfūḍ, bacalah jar.',
+ 'فَالْعَطْفُ مُطْلَقًا بِوَاوٍ ثُمَّ فَا ۞ حَتَّى أَمَ اوْ كَفِيكَ صِدْقٌ وَوَفَا','‘Aṭaf secara umum menggunakan wāw, ṡumma, fā’, ḥattā, am, dan aw, seperti: pada dirimu terdapat kejujuran dan kesetiaan.'],
+tkd:['التَّوْكِيدُ تَابِعٌ لِلْمُؤَكَّدِ فِي رَفْعِهِ وَنَصْبِهِ وَخَفْضِهِ وَتَعْرِيفِهِ','Taukīd mengikuti kata yang ditegaskan dalam rafa‘, naṣab, jar, dan ma‘rifah.',
+ 'وَكُلًّا اذْكُرْ فِي الشُّمُولِ وَكِلَا ۞ كِلْتَا جَمِيعًا بِالضَّمِيرِ مُوصَلَا','Gunakanlah kull untuk menunjukkan keseluruhan, serta kilā, kiltā, dan jamī‘, dengan menghubungkannya kepada ḍamīr.'],
+bdl:['إِذَا أُبْدِلَ اسْمٌ مِنِ اسْمٍ أَوْ فِعْلٌ مِنْ فِعْلٍ تَبِعَهُ فِي جَمِيعِ إِعْرَابِهِ','Apabila suatu isim digantikan dari isim, atau fi‘il dari fi‘il, maka ia mengikuti seluruh i‘rābnya.',
+ 'مُطَابِقًا أَوْ بَعْضًا أَوْ مَا يَشْتَمِلْ ۞ عَلَيْهِ يُلْفَى أَوْ كَمَعْطُوفٍ بِبَلْ','Badal dapat berupa kata yang sama dengan sebelumnya, sebagian darinya, sesuatu yang berhubungan dengannya, atau seperti kata yang di-‘aṭaf-kan dengan bal.'],
+mf:['وَهُوَ الاسْمُ المَنْصُوبُ الَّذِي يَقَعُ بِهِ الفِعْلُ','Maf‘ūl bih adalah isim manṣūb yang menjadi sasaran pekerjaan.',
+ 'فَانْصِبْ بِهِ مَفْعُولَهُ إِنْ لَمْ يَنُبْ ۞ عَنْ فَاعِلٍ نَحْوُ تَدَبَّرْتُ الْكُتُبْ','Naṣabkanlah maf‘ūl bih dengan fi‘il tersebut apabila ia tidak menggantikan fā‘il, seperti: Aku menelaah kitab-kitab.'],
+msd:['المَصْدَرُ هُوَ الاسْمُ المَنْصُوبُ الَّذِي يَجِيءُ ثَالِثًا فِي تَصْرِيفِ الفِعْلِ','Maṣdar adalah isim manṣūb yang menempati urutan ketiga dalam taṣrīf fi‘il.',
+ 'تَوْكِيدًا اوْ نَوْعًا يُبِينُ أَوْ عَدَدْ ۞ كَسِرْتُ سَيْرَتَيْنِ سَيْرَ ذِي رَشَدْ','Maṣdar digunakan untuk menegaskan, menjelaskan jenis, atau menjelaskan jumlah pekerjaan.'],
+zmn:['ظَرْفُ الزَّمَانِ هُوَ اسْمُ الزَّمَانِ المَنْصُوبُ بِتَقْدِيرِ «فِي»','Ẓaraf zamān adalah isim waktu yang dibaca naṣab dengan memperkirakan makna fī.',
+ 'الظَّرْفُ وَقْتٌ أَوْ مَكَانٌ ضُمِّنَا ۞ فِي بِاطِّرَادٍ كَهُنَا امْكُثْ أَزْمُنَا','Ẓaraf adalah isim waktu atau tempat yang mengandung makna fī secara tetap.'],
+mkn:['ظَرْفُ المَكَانِ هُوَ اسْمُ المَكَانِ المَنْصُوبُ بِتَقْدِيرِ «فِي»','Ẓaraf makān adalah isim tempat yang dibaca naṣab dengan memperkirakan makna fī.',
+ 'الظَّرْفُ وَقْتٌ أَوْ مَكَانٌ ضُمِّنَا ۞ فِي بِاطِّرَادٍ كَهُنَا امْكُثْ أَزْمُنَا','Ẓaraf adalah isim waktu atau tempat yang mengandung makna fī secara tetap.'],
+hal:['الحَالُ هُوَ الاسْمُ المَنْصُوبُ المُفَسِّرُ لِمَا انْبَهَمَ مِنَ الهَيْئَاتِ','Ḥāl adalah isim manṣūb yang menjelaskan keadaan yang belum jelas.',
+ 'الْحَالُ وَصْفٌ فَضْلَةٌ مُنْتَصِبُ ۞ مُفْهِمُ فِي حَالٍ كَفَرْدًا أَذْهَبُ','Ḥāl adalah sifat tambahan yang dibaca naṣab dan menunjukkan keadaan, seperti: aku pergi sendirian.'],
+tmy:['التَّمْيِيزُ هُوَ الاسْمُ المَنْصُوبُ المُفَسِّرُ لِمَا انْبَهَمَ مِنَ الذَّوَاتِ','Tamyīz adalah isim manṣūb yang menjelaskan dzat yang masih samar.',
+ 'اسْمٌ بِمَعْنَى مِنْ مُبِينٌ نَكِرَهْ ۞ يُنْصَبُ تَمْيِيزًا بِمَا قَدْ فَسَّرَهْ','Tamyīz adalah isim nakirah bermakna min yang menjelaskan, dibaca naṣab oleh kata yang dijelaskannya.'],
+mst:['فَالمُسْتَثْنَى بِإِلَّا يُنْصَبُ إِذَا كَانَ الكَلَامُ تَامًّا مُوجَبًا','Mustaṡnā dengan illā dibaca naṣab apabila kalimatnya tām mūjab.',
+ 'مَا اسْتَثْنَتِ الَّا مَعْ تَمَامٍ يَنْتَصِبْ ۞ وَبَعْدَ نَفْيٍ اوْ كَنَفْيٍ انْتُخِبْ','Kata yang dikecualikan dengan illā dalam kalām tām dibaca naṣab; setelah nafī atau yang serupa nafī, dipilih itbā‘.'],
+la:['اِعْلَمْ أَنَّ «لَا» تَنْصِبُ النَّكِرَاتِ بِغَيْرِ تَنْوِينٍ إِذَا بَاشَرَتِ النَّكِرَةَ وَلَمْ تَتَكَرَّرْ «لَا»','Lā menaṣabkan isim nakirah tanpa tanwin jika langsung bertemu isim nakirah dan tidak berulang.',
+ 'عَمَلَ إِنَّ اجْعَلْ لِلَا فِي نَكِرَهْ ۞ مُفْرَدَةً جَاءَتْكَ أَوْ مُكَرَّرَهْ','Jadikanlah lā bekerja seperti inna pada isim nakirah, baik datang satu kali maupun berulang.'],
+mnd:['المُنَادَى خَمْسَةُ أَنْوَاعٍ … وَالثَّلَاثَةُ البَاقِيَةُ مَنْصُوبَةٌ لَا غَيْرُ','Munādā ada lima macam … dan tiga jenis sisanya (nakirah ghair maqṣūdah, muḍāf, syibh muḍāf) dibaca naṣab.',
+ 'وَالْمُفْرَدَ الْمَنْكُورَ وَالْمُضَافَا ۞ وَشِبْهَهُ انْصِبْ عَادِمًا خِلَافَا','Isim nakirah yang tidak dituju, isim muḍāf, dan yang menyerupainya, naṣabkanlah tanpa perbedaan pendapat.'],
+ljl:['وَهُوَ الاسْمُ المَنْصُوبُ الَّذِي يُذْكَرُ بَيَانًا لِسَبَبِ وُقُوعِ الفِعْلِ','Maf‘ūl li ajlih adalah isim manṣūb yang disebutkan untuk menjelaskan sebab terjadinya pekerjaan.',
+ 'يُنْصَبُ مَفْعُولًا لَهُ الْمَصْدَرُ إِنْ ۞ أَبَانَ تَعْلِيلًا كَجُدْ شُكْرًا وَدِنْ','Maṣdar dibaca naṣab sebagai maf‘ūl lahu apabila menunjukkan alasan suatu pekerjaan.'],
+mah:['وَهُوَ الاسْمُ المَنْصُوبُ الَّذِي يُذْكَرُ لِبَيَانِ مَنْ فُعِلَ مَعَهُ الفِعْلُ','Maf‘ūl ma‘ah adalah isim manṣūb yang menjelaskan sesuatu yang menyertai terjadinya pekerjaan.',
+ 'يُنْصَبُ تَالِي الْوَاوِ مَفْعُولًا مَعَهْ ۞ فِي نَحْوِ سِيرِي وَالطَّرِيقَ مُسْرِعَهْ','Isim setelah wāw dibaca naṣab sebagai maf‘ūl ma‘ah, seperti: Berjalanlah bersama jalan itu dengan cepat.'],
+jar:['فَأَمَّا المَخْفُوضُ بِالحَرْفِ فَهُوَ مَا يُخْفَضُ بِمِنْ وَإِلَى وَعَنْ وَعَلَى وَفِي…','Isim yang dijarkan oleh huruf adalah isim yang didahului min, ilā, ‘an, ‘alā, fī, dan seterusnya.',
+ 'هَاكَ حُرُوفَ الْجَرِّ وَهْيَ مِنْ إِلَى ۞ حَتَّى خَلَا حَاشَا عَدَا فِي عَنْ عَلَى','Inilah huruf-huruf jar: min, ilā, ḥattā, khalā, ḥāsyā, ‘adā, fī, ‘an, ‘alā, dan seterusnya.'],
+gms:['وَأَمَّا الفَتْحَةُ فَتَكُونُ عَلَامَةً لِلْخَفْضِ فِي الاسْمِ الَّذِي لَا يَنْصَرِفُ','Fatḥah menjadi tanda jar pada isim ghairu munṣarif.',
+ 'وَجُرَّ بِالْفَتْحَةِ مَا لَا يَنْصَرِفْ ۞ مَا لَمْ يُضَفْ أَوْ يَكُ بَعْدَ أَلْ رَدِفْ','Jarkanlah isim ghairu munṣarif dengan fatḥah, selama ia tidak di-iḍāfah-kan atau tidak didahului al.'],
+idf:['وَأَمَّا مَا يُخْفَضُ بِالإِضَافَةِ فَنَحْوُ قَوْلِكَ: غُلَامُ زَيْدٍ','Adapun isim yang dijarkan karena iḍāfah, contohnya: ghulāmu Zaidin.',
+ 'وَالثَّانِيَ اجْرُرْ وَانْوِ مِنْ أَوْ فِي إِذَا ۞ لَمْ يَصْلُحِ الَّا ذَاكَ وَاللَّامَ خُذَا','Jarkanlah isim kedua (muḍāf ilaih), dan perkirakan makna min atau fī bila sesuai; jika tidak, gunakan makna lām.']
+};
+// [bab (0/1/2), kalimat (kata sasaran di dalam []), arti, kata, i'rab, kedudukan, tanda, alasan tanda, dalil]
+const Q=[
+// ===== BAB I: MARFU'ATUL ASMA' =====
+[0,'قَرَأَتِ [الطَّالِبَةُ] الكِتَابَ','Mahasiswi itu telah membaca buku','الطَّالِبَةُ',0,0,0,0,'fail'],
+[0,'نَجَحَ [المُسْلِمُونَ] فِي الامْتِحَانِ','Kaum muslimin lulus dalam ujian','المُسْلِمُونَ',0,0,1,3,'fail'],
+[0,'كُتِبَ [الدَّرْسُ] عَلَى السَّبُّورَةِ','Pelajaran itu ditulis di papan tulis','الدَّرْسُ',0,1,0,0,'naib'],
+[0,'فُتِحَ [البَابَانِ]','Kedua pintu itu dibuka','البَابَانِ',0,1,2,4,'naib'],
+[0,'[المُعَلِّمَاتُ] حَاضِرَاتٌ','Para guru perempuan itu hadir','المُعَلِّمَاتُ',0,2,0,2,'mub'],
+[0,'[الطَّالِبَانِ] مُجْتَهِدَانِ','Dua mahasiswa itu rajin','الطَّالِبَانِ',0,2,2,4,'mub'],
+[0,'المُهَنْدِسُونَ [مَاهِرُونَ]','Para insinyur itu terampil','مَاهِرُونَ',0,3,1,3,'khb'],
+[0,'كَانَ [الطُّلَّابُ] حَاضِرِينَ','Para mahasiswa itu dahulu hadir','الطُّلَّابُ',0,4,0,1,'kana'],
+[0,'أَصْبَحَ [الفَلَّاحُونَ] نَشِيطِينَ','Para petani itu menjadi giat','الفَلَّاحُونَ',0,4,1,3,'kana'],
+[0,'إِنَّ الأُسْتَاذَ [عَالِمٌ]','Sesungguhnya ustadz itu berilmu','عَالِمٌ',0,5,0,0,'inna'],
+[0,'لَعَلَّ الطُّلَّابَ [نَاجِحُونَ]','Semoga para mahasiswa itu lulus','نَاجِحُونَ',0,5,1,3,'inna'],
+[0,'جَاءَ الطَّالِبُ [المُجْتَهِدُ]','Mahasiswa yang rajin itu datang','المُجْتَهِدُ',0,6,0,0,'nat'],
+[0,'جَاءَ زَيْدٌ وَ[عَمْرٌو]','Zaid dan Amr datang','عَمْرٌو',0,7,0,0,'atf'],
+[0,'جَاءَ القَوْمُ [كُلُّهُمْ]','Kaum itu datang seluruhnya','كُلُّ',0,8,0,0,'tkd'],
+[0,'قَامَ زَيْدٌ [أَخُوكَ]','Zaid, saudaramu, berdiri','أَخُوكَ',0,9,1,5,'bdl'],
+// ===== BAB II: MANSHUBATUL ASMA' =====
+[1,'رَأَيْتُ [المُهَنْدِسِينَ] فِي المَصْنَعِ','Aku melihat para insinyur di pabrik','المُهَنْدِسِينَ',1,10,5,3,'mf'],
+[1,'شَاهَدْتُ [الطَّالِبَاتِ] فِي المَكْتَبَةِ','Aku menyaksikan para mahasiswi di perpustakaan','الطَّالِبَاتِ',1,10,4,2,'mf'],
+[1,'زُرْتُ [أَخَاكَ] أَمْسِ','Aku mengunjungi saudaramu kemarin','أَخَاكَ',1,10,2,5,'mf'],
+[1,'ضَرَبْتُ الكُرَةَ [ضَرْبًا]','Aku benar-benar memukul bola itu','ضَرْبًا',1,11,3,0,'msd'],
+[1,'صُمْتُ [يَوْمَ] الخَمِيسِ','Aku berpuasa pada hari Kamis','يَوْمَ',1,12,3,0,'zmn'],
+[1,'جَلَسْتُ [أَمَامَ] الأُسْتَاذِ','Aku duduk di depan ustadz','أَمَامَ',1,13,3,0,'mkn'],
+[1,'جَاءَ زَيْدٌ [رَاكِبًا]','Zaid datang dalam keadaan berkendara','رَاكِبًا',1,14,3,0,'hal'],
+[1,'اشْتَرَيْتُ عِشْرِينَ [كِتَابًا]','Aku membeli dua puluh buku','كِتَابًا',1,15,3,0,'tmy'],
+[1,'حَضَرَ الطُّلَّابُ إِلَّا [زَيْدًا]','Para mahasiswa hadir kecuali Zaid','زَيْدًا',1,16,3,0,'mst'],
+[1,'لَا [طَالِبَ] عِلْمٍ مَذْمُومٌ','Tidak ada penuntut ilmu yang tercela','طَالِبَ',1,17,3,0,'la'],
+[1,'يَا [عَبْدَ] اللهِ','Wahai hamba Allah','عَبْدَ',1,18,3,0,'mnd'],
+[1,'لَيْسَ الطَّالِبَانِ [غَائِبَيْنِ]','Kedua mahasiswa itu tidak absen','غَائِبَيْنِ',1,19,5,4,'kana'],
+[1,'إِنَّ [المُسْلِمِينَ] صَادِقُونَ','Sesungguhnya kaum muslimin itu jujur','المُسْلِمِينَ',1,20,5,3,'inna'],
+[1,'قُمْتُ [إِجْلَالًا] لِلْأُسْتَاذِ','Aku berdiri karena memuliakan ustadz','إِجْلَالًا',1,21,3,0,'ljl'],
+[1,'سِرْتُ وَ[النِّيلَ]','Aku berjalan bersama (menyusuri) sungai Nil','النِّيلَ',1,22,3,0,'mah'],
+// ===== BAB III: MAKHFUDHATUL ASMA' =====
+[2,'ذَهَبْتُ إِلَى [المَسْجِدِ]','Aku pergi ke masjid','المَسْجِدِ',2,23,4,0,'jar'],
+[2,'سَلَّمْتُ عَلَى [المُعَلِّمَيْنِ]','Aku memberi salam kepada dua guru','المُعَلِّمَيْنِ',2,23,5,4,'jar'],
+[2,'مَرَرْتُ بِـ[أَحْمَدَ]','Aku berjalan melewati Ahmad','أَحْمَدَ',2,23,3,6,'gms'],
+[2,'نَظَرْتُ إِلَى [المُسْلِمِينَ]','Aku memandang kaum muslimin','المُسْلِمِينَ',2,23,5,3,'jar'],
+[2,'سَأَلْتُ عَنِ [الطَّالِبَاتِ]','Aku bertanya tentang para mahasiswi','الطَّالِبَاتِ',2,23,4,2,'jar'],
+[2,'سَلَّمْتُ عَلَى [أَبِيكَ]','Aku memberi salam kepada ayahmu','أَبِيكَ',2,23,5,5,'jar'],
+[2,'صَلَّيْتُ فِي [مَسَاجِدَ] كَثِيرَةٍ','Aku salat di banyak masjid','مَسَاجِدَ',2,23,3,6,'gms'],
+[2,'حَفِظْتُ دَرْسَ [النَّحْوِ]','Aku menghafalkan pelajaran nahwu','النَّحْوِ',2,24,4,0,'idf'],
+[2,'قَرَأْتُ كُتُبَ [العُلَمَاءِ]','Aku membaca kitab-kitab para ulama','العُلَمَاءِ',2,24,4,1,'idf'],
+[2,'هَذَا بَيْتُ [المُدَرِّسِينَ]','Ini rumah para pengajar','المُدَرِّسِينَ',2,24,5,3,'idf'],
+[2,'هَذَا كِتَابُ [أَخِيكَ]','Ini buku saudaramu','أَخِيكَ',2,24,5,5,'idf'],
+[2,'هَذِهِ مَدْرَسَةُ [فَاطِمَةَ]','Ini sekolah Fatimah','فَاطِمَةَ',2,24,3,6,'gms'],
+[2,'مَرَرْتُ بِالطَّالِبِ [المُجْتَهِدِ]','Aku melewati mahasiswa yang rajin','المُجْتَهِدِ',2,6,4,0,'nat'],
+[2,'سَلَّمْتُ عَلَى زَيْدٍ وَ[عَمْرٍو]','Aku memberi salam kepada Zaid dan Amr','عَمْرٍو',2,7,4,0,'atf'],
+[2,'مَرَرْتُ بِالقَوْمِ [كُلِّهِمْ]','Aku melewati kaum itu seluruhnya','كُلِّ',2,8,4,0,'tkd']
+];
+const STEPS=[['Apa i‘rābnya?',I,4],['Mengapa demikian? (kedudukannya)',K.map(k=>k[0]),5],['Tanda i‘rābnya menggunakan apa?',T,6],['Mengapa memakai tanda itu?',A,7]];
+const $=s=>document.querySelector(s),app=$('#app');
+let bab=null,list,idx,ans,opts,score,user=null,mulai=0,lastData=null;
+try{user=JSON.parse(localStorage.getItem('nahwu_user'))}catch(e){}
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function mkOpts(q){return STEPS.map(([,pool,k],s)=>{
+ if(s===0)return [0,1,2];
+ const c=q[k];let cand=pool.map((_,i)=>i).filter(i=>i!==c);
+ if(s===1){const g=K[c][1]===9?q[4]:K[c][1];const same=shuffle(cand.filter(i=>K[i][1]===g||K[i][1]===9));cand=[...same,...shuffle(cand.filter(i=>!same.includes(i)))]}else cand=shuffle(cand);
+ return shuffle([c,...cand.slice(0,3)])})}
+
+function pilihBab(){
+ bab=null;$('#bar').hidden=true;$('#who').textContent='';
+ app.innerHTML=`<span class="tag">Pilih bab</span><div class="babs">${BAB.map((b,i)=>`<button data-bab="${i}"><strong>${b.nama}</strong><small>${b.ket} · 15 soal</small></button>`).join('')}</div>`;
 }
-function draw(){
- book.innerHTML='';const s=spreadOf(view);
- if(two){book.append(slot('l',s[0]),slot('r',s[1]));book.querySelectorAll('.slot').forEach(e=>e.style.width='50%')}
- else{const e=slot('r',s[0]);e.style.width='100%';book.append(e)}
- ui();preload();
+function formId(){
+ $('#bar').hidden=true;$('#who').textContent='';
+ app.innerHTML=`<form class="id" id="idf"><span class="tag">${BAB[bab].nama}</span>
+ <p class="sub" style="margin:10px 0 0">Sebelum mulai, isi identitasmu. Nilai akhir akan terkirim otomatis ke dosen.</p>
+ <label for="fn">Nama lengkap</label><input id="fn" autocomplete="name" value="${user?esc(user.nama):''}">
+ <label for="fm">NIM</label><input id="fm" inputmode="numeric" value="${user?esc(user.nim):''}">
+ <label for="fk">Kelas</label><input id="fk" value="${user?esc(user.kelas):''}">
+ <p class="err" id="er"></p><div class="nav"><button type="button" id="gb">Ganti bab</button><button class="primary" type="submit">Mulai ${BAB[bab].nama.split(' –')[0]}</button></div></form>`;
+ $('#idf').addEventListener('submit',e=>{e.preventDefault();
+  const u={nama:$('#fn').value.trim(),nim:$('#fm').value.trim(),kelas:$('#fk').value.trim()};
+  if(!u.nama||!u.nim||!u.kelas){$('#er').textContent='Nama, NIM, dan kelas wajib diisi.';return}
+  user=u;try{localStorage.setItem('nahwu_user',JSON.stringify(u))}catch(e){}
+  start()});
 }
-function first(p){return spreadOf(p).find(Boolean)}
-function ui(){const s=spreadOf(view).filter(Boolean);
- $('#pin').value=s.join('–');$('#tot').textContent='/ '+N;
- const a=s[0]<=1,b=s[s.length-1]>=N;['#tp','#prev'].forEach(i=>$(i).disabled=a);['#tn','#next'].forEach(i=>$(i).disabled=b);
- history.replaceState(null,'','#p='+s[0]);
+function start(){
+ list=shuffle(Q.filter(q=>q[0]===bab));idx=0;score=[0,0,0,0];mulai=Date.now();
+ $('#bar').hidden=false;$('#who').innerHTML=`${esc(BAB[bab].nama)} · Peserta: <strong>${esc(user.nama)}</strong> (${esc(user.nim)}, ${esc(user.kelas)})`;
+ load();
 }
-function preload(){const s=spreadOf(view).filter(Boolean);[s[0]-2,s[0]-1,s[s.length-1]+1,s[s.length-1]+2].forEach(p=>{if(p>=1&&p<=N)new Image().src=src(p)})}
-function go(target){
- target=Math.max(1,Math.min(N,target|0));if(busy)return;
- const cur=spreadOf(view),nxt=spreadOf(target);
- if(cur.join()===nxt.join())return;
- const fwd=first(target)>first(view);
- if(matchMedia('(prefers-reduced-motion: reduce)').matches){view=target;draw();return}
- busy=true;
- const leaf=document.createElement('div');leaf.className='leaf';
- if(two){
-  leaf.style.width='50%';
-  const [L,R]=book.querySelectorAll('.slot');
-  if(fwd){leaf.style.left='50%';leaf.style.transformOrigin='left center';
-   leaf.innerHTML=`<div class="face front">${pageHTML(cur[1])}</div><div class="face back">${pageHTML(nxt[0])}</div>`;
-   R.replaceWith(Object.assign(slot('r',nxt[1]),{style:'width:50%'}));}
-  else{leaf.style.left='0';leaf.style.transformOrigin='right center';
-   leaf.innerHTML=`<div class="face front">${pageHTML(cur[0])}</div><div class="face back">${pageHTML(nxt[1])}</div>`;
-   L.replaceWith(Object.assign(slot('l',nxt[0]),{style:'width:50%'}));}
- }else{
-  leaf.style.width='100%';leaf.style.left='0';leaf.style.transformOrigin=fwd?'left center':'right center';
-  leaf.innerHTML=`<div class="face front">${pageHTML(cur[0])}</div>`;
-  book.querySelector('.slot').replaceWith(Object.assign(slot('r',nxt[0]),{style:'width:100%'}));
- }
- book.append(leaf);
- requestAnimationFrame(()=>requestAnimationFrame(()=>{leaf.classList.add('turning');leaf.style.transform=`rotateY(${fwd?-180:180}deg)`;if(!two)leaf.style.opacity='0',leaf.style.transition+=',opacity .7s'}));
- let done=false;const end=()=>{if(done)return;done=true;view=target;busy=false;draw()};
- leaf.addEventListener('transitionend',e=>{if(e.propertyName==='transform')end()});setTimeout(end,1000);
+function load(){ans=[null,null,null,null];opts=mkOpts(list[idx]);render()}
+function render(){
+ const q=list[idx];$('#pg').style.width=(idx/list.length*100)+'%';$('#cnt').textContent=`Soal ${idx+1} dari ${list.length}`;
+ const sent=q[1].replace(/\[(.+?)\]/,'<b>$1</b>');
+ const cur=ans.findIndex(a=>a===null);
+ let h=`<div class="ar">${sent}</div><p class="tr">“${q[2]}”</p><div class="target">Kata yang dianalisis: <span>${q[3]}</span></div>`;
+ STEPS.forEach(([t,pool,k],s)=>{
+  h+=`<div class="step"><div class="q">${s+1}. ${t}</div>`;
+  if(s>cur&&cur!==-1){h+=`<div class="lock">Jawab langkah ${s} dulu.</div></div>`;return}
+  h+=`<div class="opts">`+opts[s].map(o=>{let c='';if(ans[s]!==null){if(o===q[k])c='ok';else if(o===ans[s])c='no'}return `<button class="${c}" data-s="${s}" data-o="${o}" ${ans[s]!==null?'disabled':''}>${pool[o]}</button>`}).join('')+`</div></div>`;
+ });
+ if(cur===-1){const d=D[q[8]];h+=`<div class="dalil"><strong>5. Dasarnya</strong><div class="src">Al-Ājurrūmiyyah</div><div class="ar">${d[0]}</div><div class="dtr">“${d[1]}”</div><div class="src">Alfiyah Ibnu Mālik</div><div class="ar">${d[2]}</div><div class="dtr">“${d[3]}”</div></div>`}
+ h+=`<div class="nav"><span></span>${cur===-1?`<button class="primary" id="nx">${idx+1<list.length?'Soal berikutnya':'Lihat hasil'}</button>`:''}</div>`;
+ app.innerHTML=h;
 }
-let backTo=null;
-function jump(t){const s=spreadOf(view).filter(Boolean);if(!spreadOf(t).includes(s[0])){backTo=s[0];const b=$('#back');b.textContent='↩ Kembali ke hlm. '+backTo;b.classList.add('show')}go(t)}
-$('#back').onclick=()=>{const t=backTo;backTo=null;$('#back').classList.remove('show');if(t)go(t)};
-$('#home').onclick=()=>jump(4);
-const next=()=>{const s=spreadOf(view).filter(Boolean);go(s[s.length-1]+1)};
-const prev=()=>{const s=spreadOf(view).filter(Boolean);go(two?s[0]-2:s[0]-1)};
-$('#next').onclick=$('#tn').onclick=next;$('#prev').onclick=$('#tp').onclick=prev;
-$('#pin').addEventListener('change',e=>{go(parseInt(e.target.value)||1);e.target.blur()});
-$('#pin').addEventListener('focus',e=>e.target.select());
-book.addEventListener('click',e=>{
- const h=e.target.closest('.hot');
- if(h){if(h.dataset.go){e.preventDefault();jump(+h.dataset.go)}else if(h.dataset.lat){e.preventDefault();openLat(+h.dataset.lat)}return}
- const sl=e.target.closest('.slot');if(!sl)return;
- if(two)sl.classList.contains('l')?prev():next();
- else (e.clientX-book.getBoundingClientRect().left<book.clientWidth/3)?prev():next();
-});
-addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if($('#modal').classList.contains('show')&&e.key!=='Escape')return;
- if(e.key==='ArrowRight'||e.key==='PageDown')next();else if(e.key==='ArrowLeft'||e.key==='PageUp')prev();
- else if(e.key==='Home')go(1);else if(e.key==='End')go(N);else if(e.key==='Escape'){menu(false);closeLat()}});
-let sx=null;$('#stage').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
-$('#stage').addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>50)d<0?next():prev()});
-// daftar isi
-const toc=$('#toc');TOC.forEach(([lv,t,p])=>{const a=document.createElement('a');a.className='l'+lv;a.href='#p='+p;a.innerHTML=`<span>${t}</span><span>${p}</span>`;a.onclick=e=>{e.preventDefault();menu(false);jump(p)};toc.append(a)});
-const menu=o=>{toc.classList.toggle('open',o);$('#scrim').classList.toggle('show',o)};
-$('#menu').onclick=()=>menu(!toc.classList.contains('open'));$('#scrim').onclick=()=>menu(false);
-$('#fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
-const BABN=['','Bab I – Marfū‘ātul Asmā’','Bab II – Manṣūbātul Asmā’','Bab III – Makhfūḍātul Asmā’'];
-function openLat(n){$('#mf').src='../?bab='+n;$('#mt').textContent='Latihan '+BABN[n];$('#modal').classList.add('show');$('#mx').focus()}
-function closeLat(){$('#modal').classList.remove('show');$('#mf').src='about:blank'}
-$('#mx').onclick=closeLat;$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeLat()});
-let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{size();draw()},120)});
-const hp=parseInt((location.hash.match(/p=(\d+)/)||[])[1]);view=hp>=1&&hp<=N?hp:1;
-size();draw();
-addEventListener('hashchange',()=>{const n=parseInt((location.hash.match(/p=(\d+)/)||[])[1]);if(n&&!spreadOf(view).includes(n))go(n)});
+function result(){
+ $('#pg').style.width='100%';$('#cnt').textContent='Selesai';
+ const n=list.length,tot=score.reduce((a,b)=>a+b,0),nilai=Math.round(tot/(n*4)*100);
+ app.innerHTML=`<span class="tag">${BAB[bab].nama}</span><div class="big" style="margin-top:12px">${nilai}</div><p>Nilai akhir (0–100) dari ${n} soal × 4 analisis.</p><p class="send" id="st"></p>
+ <table><tr><th>Analisis</th><th style="text-align:end">Benar</th></tr>${STEPS.map((s,i)=>`<tr><td>${i+1}. ${s[0]}</td><td class="n">${score[i]} / ${n}</td></tr>`).join('')}</table>
+ <p class="sub">Analisis dengan skor terendah adalah bagian yang perlu dibaca ulang di e-modul.</p>
+ <div class="nav"><button id="gb">Pilih bab lain</button><button class="primary" id="re">Ulangi bab ini</button></div>`;
+ lastData={bab:BAB[bab].nama,nama:user.nama,nim:user.nim,kelas:user.kelas,jumlah_soal:n,benar:tot,nilai,
+  irab:score[0],kedudukan:score[1],tanda:score[2],alasan:score[3],durasi:Math.max(1,Math.round((Date.now()-mulai)/60000))};
+ kirim();
+}
+function kirim(){
+ const el=$('#st');if(!el)return;
+ if(!SHEET_URL.startsWith('https://')){el.textContent='Pengiriman nilai belum diaktifkan.';return}
+ el.className='send';el.textContent='Mengirim nilai ke dosen…';
+ fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(lastData)})
+  .then(()=>{el.className='send ok';el.textContent='✓ Nilai sudah terkirim ke dosen.'})
+  .catch(()=>{el.className='send bad';el.innerHTML='Gagal mengirim (cek koneksi internet). <button id="kr">Kirim ulang</button>'});
+}
+app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.bab!==undefined){bab=+b.dataset.bab;history.replaceState(null,'','?bab='+(bab+1));formId();return}
+ if(b.id==='gb'){history.replaceState(null,'',location.pathname);pilihBab();return}
+ if(b.id==='re'){formId();return}
+ if(b.id==='kr'){kirim();return}
+ if(b.id==='nx'){idx++;idx<list.length?load():result();return}
+ if(b.dataset.s===undefined)return;
+ const s=+b.dataset.s,o=+b.dataset.o;if(ans[s]!==null)return;ans[s]=o;if(o===list[idx][STEPS[s][2]])score[s]++;render()});
+const pb=+new URLSearchParams(location.search).get('bab');
+if(pb>=1&&pb<=3){bab=pb-1;formId()}else pilihBab();
 }
 </script>
 </body></html>
