@@ -42,7 +42,10 @@ table{width:100%;border-collapse:collapse;margin:12px 0}td,th{padding:8px;border
 .big{font-size:clamp(40px,8vw,64px);font-weight:700;color:var(--pri);line-height:1}
 .send{font-size:14px;color:var(--mut)}.send.ok{color:var(--ok)}.send.bad{color:var(--bad)}
 @media(prefers-reduced-motion:reduce){.prog i{transition:none}}
+.snd{position:fixed;top:10px;right:10px;z-index:9;min-height:40px;min-width:40px;padding:0 10px;border-radius:20px;font-size:18px;background:var(--card)}
+i.fx{font-style:italic}
 </style></head><body>
+<button class="snd" id="snd" type="button" aria-label="Suara" title="Suara aktif/nonaktif">🔊</button>
 <div class="wrap">
 <h1>Latihan Nahwu Tathbiqi</h1>
 <p class="sub">Analisis kata yang disorot melalui empat langkah seperti di e-modul: apa i‘rābnya, mengapa, apa tandanya, dan mengapa memakai tanda itu. Dalil muncul setelah keempat langkah dijawab.</p>
@@ -65,22 +68,22 @@ const K=[['Fā‘il',0],['Nā’ibul fā‘il',0],['Mubtada’',0],['Khabar',0],
  ['Na‘at (tābi‘)',9],['Ma‘ṭūf (tābi‘)',9],['Taukīd (tābi‘)',9],['Badal (tābi‘)',9],
  ['Maf‘ūl bih',1],['Maf‘ūl muṭlaq (maṣdar)',1],['Ẓaraf zamān',1],['Ẓaraf makān',1],['Ḥāl',1],['Tamyīz',1],['Mustaṡnā',1],
  ['Isim lā nāfiyah lil jinsi',1],['Munādā',1],['Khabar kāna & saudaranya',1],['Isim inna & saudaranya',1],['Maf‘ūl li ajlih',1],['Maf‘ūl ma‘ah',1],
- ['Majrūr oleh huruf jar',2],['Muḍāf ilaih',2]];
+ ['Makhfūḍ oleh huruf jar',2],['Muḍāf ilaih',2]];
 const T=['Ḍammah','Wawu','Alif','Fatḥah','Kasrah','Ya’'];
 const A=['Isim mufrad','Jamak taksir','Jamak muannaṡ sālim','Jamak mużakkar sālim','Isim muṡannā','Asmā’ul khamsah','Isim ghairu munṣarif'];
 // Dalil: [Al-Ājurrūmiyyah, terjemah, Alfiyah Ibnu Mālik, terjemah]
 const D={
-fail:['الفَاعِلُ هُوَ الاسْمُ المَرْفُوعُ المَذْكُورُ قَبْلَهُ فِعْلُهُ','Fā‘il adalah isim yang dibaca rafa‘ yang disebutkan sebelumnya fi‘il-nya.',
- 'الفَاعِلُ الَّذِي كَمَرْفُوعَيْ أَتَى ۞ زَيْدٌ مُنِيرًا وَجْهُهُ نِعْمَ الفَتَى','Fā‘il adalah isim yang datang dalam keadaan marfū‘, seperti pada contoh: Zaid, wajahnya bercahaya. Sebaik-baik pemuda adalah dia.'],
-naib:['وَهُوَ الاسْمُ المَرْفُوعُ الَّذِي لَمْ يُذْكَرْ مَعَهُ فَاعِلُهُ','Ia adalah isim marfū‘ yang tidak disebutkan bersamanya fā‘il.',
+fail:['الْفَاعِلُ هُوَ الِاسْمُ الْمَرْفُوعُ الْمَذْكُورُ قَبْلَهُ فِعْلُهُ','Fā‘il adalah isim yang dibaca rafa‘ yang disebutkan sebelumnya fi‘il-nya.',
+ 'الْفَاعِلُ الَّذِي كَمَرْفُوعَيْ أَتَى ۞ زَيْدٌ مُنِيرًا وَجْهُهُ نِعْمَ الْفَتَى','Fā‘il adalah isim yang datang dalam keadaan marfū‘, seperti pada contoh: Zaid, wajahnya bercahaya. Sebaik-baik pemuda adalah dia.'],
+naib:['وَهُوَ الِاسْمُ الْمَرْفُوعُ الَّذِي لَمْ يُذْكَرْ مَعَهُ فَاعِلُهُ','Ia adalah isim marfū‘ yang tidak disebutkan bersamanya fā‘il.',
  'يَنُوبُ مَفْعُولٌ بِهِ عَنْ فَاعِلِ ۞ فِيمَا لَهُ كَنِيلَ خَيْرُ نَائِلِ','Maf‘ūl bih menggantikan fā‘il dalam hal-hal yang menjadi ketetapan bagi fā‘il.'],
-mub:['المُبْتَدَأُ هُوَ الاسْمُ المَرْفُوعُ العَارِي عَنِ العَوَامِلِ اللَّفْظِيَّةِ','Mubtada’ adalah isim yang marfū‘ dan terbebas dari ‘āmil-‘āmil lafẓiyyah.',
+mub:['الْمُبْتَدَأُ هُوَ الِاسْمُ الْمَرْفُوعُ الْعَارِي عَنِ الْعَوَامِلِ اللَّفْظِيَّةِ','Mubtada’ adalah isim yang marfū‘ dan terbebas dari ‘āmil-‘āmil lafẓiyyah.',
  'وَرَفَعُوا مُبْتَدَأً بِالِابْتِدَا ۞ كَذَاكَ رَفْعُ خَبَرٍ بِالْمُبْتَدَا','Para ahli nahwu menetapkan mubtada’ marfū‘ karena ibtidā’, demikian pula khabar menjadi marfū‘ karena mubtada’.'],
-khb:['وَالخَبَرُ هُوَ الاسْمُ المَرْفُوعُ المُسْنَدُ إِلَيْهِ','Khabar adalah isim marfū‘ yang disandarkan kepada mubtada’.',
+khb:['وَالْخَبَرُ هُوَ الِاسْمُ الْمَرْفُوعُ الْمُسْنَدُ إِلَيْهِ','Khabar adalah isim marfū‘ yang disandarkan kepada mubtada’.',
  'وَالْخَبَرُ الْجُزْءُ الْمُتِمُّ الْفَائِدَهْ ۞ كَاللهُ بَرٌّ وَالْأَيَادِي شَاهِدَهْ','Khabar adalah bagian yang menyempurnakan faedah (kalimat), seperti: Allah Maha Pemurah, dan nikmat-nikmat menjadi saksi.'],
-kana:['كَانَ وَأَخَوَاتُهَا فَإِنَّهَا تَرْفَعُ الاسْمَ وَتَنْصِبُ الخَبَرَ','Kāna dan saudara-saudaranya merafa‘kan isim dan menaṣabkan khabar.',
+kana:['كَانَ وَأَخَوَاتُهَا فَإِنَّهَا تَرْفَعُ الِاسْمَ وَتَنْصِبُ الْخَبَرَ','Kāna dan saudara-saudaranya merafa‘kan isim dan menaṣabkan khabar.',
  'تَرْفَعُ كَانَ الْمُبْتَدَا اسْمًا وَالْخَبَرْ ۞ تَنْصِبُهُ كَكَانَ سَيِّدًا عُمَرْ','Kāna merafa‘kan mubtada’ sehingga menjadi isimnya, sedangkan khabar dinaṣabkannya, seperti: ‘Umar adalah seorang pemimpin.'],
-inna:['وَأَمَّا إِنَّ وَأَخَوَاتُهَا فَإِنَّهَا تَنْصِبُ الاسْمَ وَتَرْفَعُ الخَبَرَ','Adapun inna dan saudara-saudaranya menaṣabkan isim dan merafa‘kan khabar.',
+inna:['وَأَمَّا إِنَّ وَأَخَوَاتُهَا فَإِنَّهَا تَنْصِبُ الِاسْمَ وَتَرْفَعُ الْخَبَرَ','Adapun inna dan saudara-saudaranya menaṣabkan isim dan merafa‘kan khabar.',
  'لِإِنَّ أَنَّ لَيْتَ لَكِنَّ لَعَلّْ ۞ كَأَنَّ عَكْسُ مَا لِكَانَ مِنْ عَمَلْ','Inna, anna, laita, lākinna, la‘alla, dan ka’anna memiliki ‘amal kebalikan dari ‘amal kāna.'],
 nat:['النَّعْتُ تَابِعٌ لِلْمَنْعُوتِ فِي رَفْعِهِ وَنَصْبِهِ وَخَفْضِهِ وَتَعْرِيفِهِ وَتَنْكِيرِهِ','Na‘at mengikuti man‘ūt dalam rafa‘, naṣab, khafaḍ, ma‘rifah, dan nakirah.',
  'فَالنَّعْتُ تَابِعٌ مُتِمٌّ مَا سَبَقْ ۞ بِوَسْمِهِ أَوْ وَسْمِ مَا بِهِ اعْتَلَقْ','Na‘at adalah kata pengikut yang menyempurnakan kata sebelumnya melalui sifat kata tersebut atau sifat sesuatu yang berkaitan dengannya.'],
@@ -90,85 +93,85 @@ tkd:['التَّوْكِيدُ تَابِعٌ لِلْمُؤَكَّدِ فِي 
  'وَكُلًّا اذْكُرْ فِي الشُّمُولِ وَكِلَا ۞ كِلْتَا جَمِيعًا بِالضَّمِيرِ مُوصَلَا','Gunakanlah kull untuk menunjukkan keseluruhan, serta kilā, kiltā, dan jamī‘, dengan menghubungkannya kepada ḍamīr.'],
 bdl:['إِذَا أُبْدِلَ اسْمٌ مِنِ اسْمٍ أَوْ فِعْلٌ مِنْ فِعْلٍ تَبِعَهُ فِي جَمِيعِ إِعْرَابِهِ','Apabila suatu isim digantikan dari isim, atau fi‘il dari fi‘il, maka ia mengikuti seluruh i‘rābnya.',
  'مُطَابِقًا أَوْ بَعْضًا أَوْ مَا يَشْتَمِلْ ۞ عَلَيْهِ يُلْفَى أَوْ كَمَعْطُوفٍ بِبَلْ','Badal dapat berupa kata yang sama dengan sebelumnya, sebagian darinya, sesuatu yang berhubungan dengannya, atau seperti kata yang di-‘aṭaf-kan dengan bal.'],
-mf:['وَهُوَ الاسْمُ المَنْصُوبُ الَّذِي يَقَعُ بِهِ الفِعْلُ','Maf‘ūl bih adalah isim manṣūb yang menjadi sasaran pekerjaan.',
+mf:['وَهُوَ الِاسْمُ الْمَنْصُوبُ الَّذِي يَقَعُ بِهِ الْفِعْلُ','Maf‘ūl bih adalah isim manṣūb yang menjadi sasaran pekerjaan.',
  'فَانْصِبْ بِهِ مَفْعُولَهُ إِنْ لَمْ يَنُبْ ۞ عَنْ فَاعِلٍ نَحْوُ تَدَبَّرْتُ الْكُتُبْ','Naṣabkanlah maf‘ūl bih dengan fi‘il tersebut apabila ia tidak menggantikan fā‘il, seperti: Aku menelaah kitab-kitab.'],
-msd:['المَصْدَرُ هُوَ الاسْمُ المَنْصُوبُ الَّذِي يَجِيءُ ثَالِثًا فِي تَصْرِيفِ الفِعْلِ','Maṣdar adalah isim manṣūb yang menempati urutan ketiga dalam taṣrīf fi‘il.',
+msd:['الْمَصْدَرُ هُوَ الِاسْمُ الْمَنْصُوبُ الَّذِي يَجِيءُ ثَالِثًا فِي تَصْرِيفِ الْفِعْلِ','Maṣdar adalah isim manṣūb yang menempati urutan ketiga dalam taṣrīf fi‘il.',
  'تَوْكِيدًا اوْ نَوْعًا يُبِينُ أَوْ عَدَدْ ۞ كَسِرْتُ سَيْرَتَيْنِ سَيْرَ ذِي رَشَدْ','Maṣdar digunakan untuk menegaskan, menjelaskan jenis, atau menjelaskan jumlah pekerjaan.'],
-zmn:['ظَرْفُ الزَّمَانِ هُوَ اسْمُ الزَّمَانِ المَنْصُوبُ بِتَقْدِيرِ «فِي»','Ẓaraf zamān adalah isim waktu yang dibaca naṣab dengan memperkirakan makna fī.',
+zmn:['ظَرْفُ الزَّمَانِ هُوَ اسْمُ الزَّمَانِ الْمَنْصُوبُ بِتَقْدِيرِ «فِي»','Ẓaraf zamān adalah isim waktu yang dibaca naṣab dengan memperkirakan makna fī.',
  'الظَّرْفُ وَقْتٌ أَوْ مَكَانٌ ضُمِّنَا ۞ فِي بِاطِّرَادٍ كَهُنَا امْكُثْ أَزْمُنَا','Ẓaraf adalah isim waktu atau tempat yang mengandung makna fī secara tetap.'],
-mkn:['ظَرْفُ المَكَانِ هُوَ اسْمُ المَكَانِ المَنْصُوبُ بِتَقْدِيرِ «فِي»','Ẓaraf makān adalah isim tempat yang dibaca naṣab dengan memperkirakan makna fī.',
+mkn:['ظَرْفُ الْمَكَانِ هُوَ اسْمُ الْمَكَانِ الْمَنْصُوبُ بِتَقْدِيرِ «فِي»','Ẓaraf makān adalah isim tempat yang dibaca naṣab dengan memperkirakan makna fī.',
  'الظَّرْفُ وَقْتٌ أَوْ مَكَانٌ ضُمِّنَا ۞ فِي بِاطِّرَادٍ كَهُنَا امْكُثْ أَزْمُنَا','Ẓaraf adalah isim waktu atau tempat yang mengandung makna fī secara tetap.'],
-hal:['الحَالُ هُوَ الاسْمُ المَنْصُوبُ المُفَسِّرُ لِمَا انْبَهَمَ مِنَ الهَيْئَاتِ','Ḥāl adalah isim manṣūb yang menjelaskan keadaan yang belum jelas.',
+hal:['الْحَالُ هُوَ الِاسْمُ الْمَنْصُوبُ الْمُفَسِّرُ لِمَا انْبَهَمَ مِنَ الْهَيْئَاتِ','Ḥāl adalah isim manṣūb yang menjelaskan keadaan yang belum jelas.',
  'الْحَالُ وَصْفٌ فَضْلَةٌ مُنْتَصِبُ ۞ مُفْهِمُ فِي حَالٍ كَفَرْدًا أَذْهَبُ','Ḥāl adalah sifat tambahan yang dibaca naṣab dan menunjukkan keadaan, seperti: aku pergi sendirian.'],
-tmy:['التَّمْيِيزُ هُوَ الاسْمُ المَنْصُوبُ المُفَسِّرُ لِمَا انْبَهَمَ مِنَ الذَّوَاتِ','Tamyīz adalah isim manṣūb yang menjelaskan dzat yang masih samar.',
+tmy:['التَّمْيِيزُ هُوَ الِاسْمُ الْمَنْصُوبُ الْمُفَسِّرُ لِمَا انْبَهَمَ مِنَ الذَّوَاتِ','Tamyīz adalah isim manṣūb yang menjelaskan dzat yang masih samar.',
  'اسْمٌ بِمَعْنَى مِنْ مُبِينٌ نَكِرَهْ ۞ يُنْصَبُ تَمْيِيزًا بِمَا قَدْ فَسَّرَهْ','Tamyīz adalah isim nakirah bermakna min yang menjelaskan, dibaca naṣab oleh kata yang dijelaskannya.'],
-mst:['فَالمُسْتَثْنَى بِإِلَّا يُنْصَبُ إِذَا كَانَ الكَلَامُ تَامًّا مُوجَبًا','Mustaṡnā dengan illā dibaca naṣab apabila kalimatnya tām mūjab.',
+mst:['فَالْمُسْتَثْنَى بِإِلَّا يُنْصَبُ إِذَا كَانَ الْكَلَامُ تَامًّا مُوجَبًا','Mustaṡnā dengan illā dibaca naṣab apabila kalimatnya tām mūjab.',
  'مَا اسْتَثْنَتِ الَّا مَعْ تَمَامٍ يَنْتَصِبْ ۞ وَبَعْدَ نَفْيٍ اوْ كَنَفْيٍ انْتُخِبْ','Kata yang dikecualikan dengan illā dalam kalām tām dibaca naṣab; setelah nafī atau yang serupa nafī, dipilih itbā‘.'],
 la:['اِعْلَمْ أَنَّ «لَا» تَنْصِبُ النَّكِرَاتِ بِغَيْرِ تَنْوِينٍ إِذَا بَاشَرَتِ النَّكِرَةَ وَلَمْ تَتَكَرَّرْ «لَا»','Lā menaṣabkan isim nakirah tanpa tanwin jika langsung bertemu isim nakirah dan tidak berulang.',
  'عَمَلَ إِنَّ اجْعَلْ لِلَا فِي نَكِرَهْ ۞ مُفْرَدَةً جَاءَتْكَ أَوْ مُكَرَّرَهْ','Jadikanlah lā bekerja seperti inna pada isim nakirah, baik datang satu kali maupun berulang.'],
-mnd:['المُنَادَى خَمْسَةُ أَنْوَاعٍ … وَالثَّلَاثَةُ البَاقِيَةُ مَنْصُوبَةٌ لَا غَيْرُ','Munādā ada lima macam … dan tiga jenis sisanya (nakirah ghair maqṣūdah, muḍāf, syibh muḍāf) dibaca naṣab.',
+mnd:['الْمُنَادَى خَمْسَةُ أَنْوَاعٍ … وَالثَّلَاثَةُ الْبَاقِيَةُ مَنْصُوبَةٌ لَا غَيْرُ','Munādā ada lima macam … dan tiga jenis sisanya (nakirah ghair maqṣūdah, muḍāf, syibh muḍāf) dibaca naṣab.',
  'وَالْمُفْرَدَ الْمَنْكُورَ وَالْمُضَافَا ۞ وَشِبْهَهُ انْصِبْ عَادِمًا خِلَافَا','Isim nakirah yang tidak dituju, isim muḍāf, dan yang menyerupainya, naṣabkanlah tanpa perbedaan pendapat.'],
-ljl:['وَهُوَ الاسْمُ المَنْصُوبُ الَّذِي يُذْكَرُ بَيَانًا لِسَبَبِ وُقُوعِ الفِعْلِ','Maf‘ūl li ajlih adalah isim manṣūb yang disebutkan untuk menjelaskan sebab terjadinya pekerjaan.',
+ljl:['وَهُوَ الِاسْمُ الْمَنْصُوبُ الَّذِي يُذْكَرُ بَيَانًا لِسَبَبِ وُقُوعِ الْفِعْلِ','Maf‘ūl li ajlih adalah isim manṣūb yang disebutkan untuk menjelaskan sebab terjadinya pekerjaan.',
  'يُنْصَبُ مَفْعُولًا لَهُ الْمَصْدَرُ إِنْ ۞ أَبَانَ تَعْلِيلًا كَجُدْ شُكْرًا وَدِنْ','Maṣdar dibaca naṣab sebagai maf‘ūl lahu apabila menunjukkan alasan suatu pekerjaan.'],
-mah:['وَهُوَ الاسْمُ المَنْصُوبُ الَّذِي يُذْكَرُ لِبَيَانِ مَنْ فُعِلَ مَعَهُ الفِعْلُ','Maf‘ūl ma‘ah adalah isim manṣūb yang menjelaskan sesuatu yang menyertai terjadinya pekerjaan.',
+mah:['وَهُوَ الِاسْمُ الْمَنْصُوبُ الَّذِي يُذْكَرُ لِبَيَانِ مَنْ فُعِلَ مَعَهُ الْفِعْلُ','Maf‘ūl ma‘ah adalah isim manṣūb yang menjelaskan sesuatu yang menyertai terjadinya pekerjaan.',
  'يُنْصَبُ تَالِي الْوَاوِ مَفْعُولًا مَعَهْ ۞ فِي نَحْوِ سِيرِي وَالطَّرِيقَ مُسْرِعَهْ','Isim setelah wāw dibaca naṣab sebagai maf‘ūl ma‘ah, seperti: Berjalanlah bersama jalan itu dengan cepat.'],
-jar:['فَأَمَّا المَخْفُوضُ بِالحَرْفِ فَهُوَ مَا يُخْفَضُ بِمِنْ وَإِلَى وَعَنْ وَعَلَى وَفِي…','Isim yang dijarkan oleh huruf adalah isim yang didahului min, ilā, ‘an, ‘alā, fī, dan seterusnya.',
+jar:['فَأَمَّا الْمَخْفُوضُ بِالْحَرْفِ فَهُوَ مَا يُخْفَضُ بِمِنْ وَإِلَى وَعَنْ وَعَلَى وَفِي…','Isim yang dijarkan oleh huruf adalah isim yang didahului min, ilā, ‘an, ‘alā, fī, dan seterusnya.',
  'هَاكَ حُرُوفَ الْجَرِّ وَهْيَ مِنْ إِلَى ۞ حَتَّى خَلَا حَاشَا عَدَا فِي عَنْ عَلَى','Inilah huruf-huruf jar: min, ilā, ḥattā, khalā, ḥāsyā, ‘adā, fī, ‘an, ‘alā, dan seterusnya.'],
-gms:['وَأَمَّا الفَتْحَةُ فَتَكُونُ عَلَامَةً لِلْخَفْضِ فِي الاسْمِ الَّذِي لَا يَنْصَرِفُ','Fatḥah menjadi tanda jar pada isim ghairu munṣarif.',
+gms:['وَأَمَّا الْفَتْحَةُ فَتَكُونُ عَلَامَةً لِلْخَفْضِ فِي الِاسْمِ الَّذِي لَا يَنْصَرِفُ','Fatḥah menjadi tanda jar pada isim ghairu munṣarif.',
  'وَجُرَّ بِالْفَتْحَةِ مَا لَا يَنْصَرِفْ ۞ مَا لَمْ يُضَفْ أَوْ يَكُ بَعْدَ أَلْ رَدِفْ','Jarkanlah isim ghairu munṣarif dengan fatḥah, selama ia tidak di-iḍāfah-kan atau tidak didahului al.'],
-idf:['وَأَمَّا مَا يُخْفَضُ بِالإِضَافَةِ فَنَحْوُ قَوْلِكَ: غُلَامُ زَيْدٍ','Adapun isim yang dijarkan karena iḍāfah, contohnya: ghulāmu Zaidin.',
+idf:['وَأَمَّا مَا يُخْفَضُ بِالْإِضَافَةِ فَنَحْوُ قَوْلِكَ: غُلَامُ زَيْدٍ','Adapun isim yang dijarkan karena iḍāfah, contohnya: ghulāmu Zaidin.',
  'وَالثَّانِيَ اجْرُرْ وَانْوِ مِنْ أَوْ فِي إِذَا ۞ لَمْ يَصْلُحِ الَّا ذَاكَ وَاللَّامَ خُذَا','Jarkanlah isim kedua (muḍāf ilaih), dan perkirakan makna min atau fī bila sesuai; jika tidak, gunakan makna lām.']
 };
 // [bab (0/1/2), kalimat (kata sasaran di dalam []), arti, kata, i'rab, kedudukan, tanda, alasan tanda, dalil]
 const Q=[
 // ===== BAB I: MARFU'ATUL ASMA' =====
-[0,'قَرَأَتِ [الطَّالِبَةُ] الكِتَابَ','Mahasiswi itu telah membaca buku','الطَّالِبَةُ',0,0,0,0,'fail'],
-[0,'نَجَحَ [المُسْلِمُونَ] فِي الامْتِحَانِ','Kaum muslimin lulus dalam ujian','المُسْلِمُونَ',0,0,1,3,'fail'],
+[0,'قَرَأَتِ [الطَّالِبَةُ] الْكِتَابَ','Mahasiswi itu telah membaca buku','الطَّالِبَةُ',0,0,0,0,'fail'],
+[0,'نَجَحَ [الْمُسْلِمُونَ] فِي الِامْتِحَانِ','Kaum muslimin lulus dalam ujian','الْمُسْلِمُونَ',0,0,1,3,'fail'],
 [0,'كُتِبَ [الدَّرْسُ] عَلَى السَّبُّورَةِ','Pelajaran itu ditulis di papan tulis','الدَّرْسُ',0,1,0,0,'naib'],
-[0,'فُتِحَ [البَابَانِ]','Kedua pintu itu dibuka','البَابَانِ',0,1,2,4,'naib'],
-[0,'[المُعَلِّمَاتُ] حَاضِرَاتٌ','Para guru perempuan itu hadir','المُعَلِّمَاتُ',0,2,0,2,'mub'],
+[0,'فُتِحَ [الْبَابَانِ]','Kedua pintu itu dibuka','الْبَابَانِ',0,1,2,4,'naib'],
+[0,'[الْمُعَلِّمَاتُ] حَاضِرَاتٌ','Para guru perempuan itu hadir','الْمُعَلِّمَاتُ',0,2,0,2,'mub'],
 [0,'[الطَّالِبَانِ] مُجْتَهِدَانِ','Dua mahasiswa itu rajin','الطَّالِبَانِ',0,2,2,4,'mub'],
-[0,'المُهَنْدِسُونَ [مَاهِرُونَ]','Para insinyur itu terampil','مَاهِرُونَ',0,3,1,3,'khb'],
+[0,'الْمُهَنْدِسُونَ [مَاهِرُونَ]','Para insinyur itu terampil','مَاهِرُونَ',0,3,1,3,'khb'],
 [0,'كَانَ [الطُّلَّابُ] حَاضِرِينَ','Para mahasiswa itu dahulu hadir','الطُّلَّابُ',0,4,0,1,'kana'],
-[0,'أَصْبَحَ [الفَلَّاحُونَ] نَشِيطِينَ','Para petani itu menjadi giat','الفَلَّاحُونَ',0,4,1,3,'kana'],
-[0,'إِنَّ الأُسْتَاذَ [عَالِمٌ]','Sesungguhnya ustadz itu berilmu','عَالِمٌ',0,5,0,0,'inna'],
+[0,'أَصْبَحَ [الْفَلَّاحُونَ] نَشِيطِينَ','Para petani itu menjadi giat','الْفَلَّاحُونَ',0,4,1,3,'kana'],
+[0,'إِنَّ الْأُسْتَاذَ [عَالِمٌ]','Sesungguhnya ustadz itu berilmu','عَالِمٌ',0,5,0,0,'inna'],
 [0,'لَعَلَّ الطُّلَّابَ [نَاجِحُونَ]','Semoga para mahasiswa itu lulus','نَاجِحُونَ',0,5,1,3,'inna'],
-[0,'جَاءَ الطَّالِبُ [المُجْتَهِدُ]','Mahasiswa yang rajin itu datang','المُجْتَهِدُ',0,6,0,0,'nat'],
+[0,'جَاءَ الطَّالِبُ [الْمُجْتَهِدُ]','Mahasiswa yang rajin itu datang','الْمُجْتَهِدُ',0,6,0,0,'nat'],
 [0,'جَاءَ زَيْدٌ وَ[عَمْرٌو]','Zaid dan Amr datang','عَمْرٌو',0,7,0,0,'atf'],
-[0,'جَاءَ القَوْمُ [كُلُّهُمْ]','Kaum itu datang seluruhnya','كُلُّ',0,8,0,0,'tkd'],
+[0,'جَاءَ الْقَوْمُ [كُلُّهُمْ]','Kaum itu datang seluruhnya','كُلُّ',0,8,0,0,'tkd'],
 [0,'قَامَ زَيْدٌ [أَخُوكَ]','Zaid, saudaramu, berdiri','أَخُوكَ',0,9,1,5,'bdl'],
 // ===== BAB II: MANSHUBATUL ASMA' =====
-[1,'رَأَيْتُ [المُهَنْدِسِينَ] فِي المَصْنَعِ','Aku melihat para insinyur di pabrik','المُهَنْدِسِينَ',1,10,5,3,'mf'],
-[1,'شَاهَدْتُ [الطَّالِبَاتِ] فِي المَكْتَبَةِ','Aku menyaksikan para mahasiswi di perpustakaan','الطَّالِبَاتِ',1,10,4,2,'mf'],
+[1,'رَأَيْتُ [الْمُهَنْدِسِينَ] فِي الْمَصْنَعِ','Aku melihat para insinyur di pabrik','الْمُهَنْدِسِينَ',1,10,5,3,'mf'],
+[1,'شَاهَدْتُ [الطَّالِبَاتِ] فِي الْمَكْتَبَةِ','Aku menyaksikan para mahasiswi di perpustakaan','الطَّالِبَاتِ',1,10,4,2,'mf'],
 [1,'زُرْتُ [أَخَاكَ] أَمْسِ','Aku mengunjungi saudaramu kemarin','أَخَاكَ',1,10,2,5,'mf'],
-[1,'ضَرَبْتُ الكُرَةَ [ضَرْبًا]','Aku benar-benar memukul bola itu','ضَرْبًا',1,11,3,0,'msd'],
-[1,'صُمْتُ [يَوْمَ] الخَمِيسِ','Aku berpuasa pada hari Kamis','يَوْمَ',1,12,3,0,'zmn'],
-[1,'جَلَسْتُ [أَمَامَ] الأُسْتَاذِ','Aku duduk di depan ustadz','أَمَامَ',1,13,3,0,'mkn'],
+[1,'ضَرَبْتُ الْكُرَةَ [ضَرْبًا]','Aku benar-benar memukul bola itu','ضَرْبًا',1,11,3,0,'msd'],
+[1,'صُمْتُ [يَوْمَ] الْخَمِيسِ','Aku berpuasa pada hari Kamis','يَوْمَ',1,12,3,0,'zmn'],
+[1,'جَلَسْتُ [أَمَامَ] الْأُسْتَاذِ','Aku duduk di depan ustadz','أَمَامَ',1,13,3,0,'mkn'],
 [1,'جَاءَ زَيْدٌ [رَاكِبًا]','Zaid datang dalam keadaan berkendara','رَاكِبًا',1,14,3,0,'hal'],
 [1,'اشْتَرَيْتُ عِشْرِينَ [كِتَابًا]','Aku membeli dua puluh buku','كِتَابًا',1,15,3,0,'tmy'],
 [1,'حَضَرَ الطُّلَّابُ إِلَّا [زَيْدًا]','Para mahasiswa hadir kecuali Zaid','زَيْدًا',1,16,3,0,'mst'],
 [1,'لَا [طَالِبَ] عِلْمٍ مَذْمُومٌ','Tidak ada penuntut ilmu yang tercela','طَالِبَ',1,17,3,0,'la'],
 [1,'يَا [عَبْدَ] اللهِ','Wahai hamba Allah','عَبْدَ',1,18,3,0,'mnd'],
 [1,'لَيْسَ الطَّالِبَانِ [غَائِبَيْنِ]','Kedua mahasiswa itu tidak absen','غَائِبَيْنِ',1,19,5,4,'kana'],
-[1,'إِنَّ [المُسْلِمِينَ] صَادِقُونَ','Sesungguhnya kaum muslimin itu jujur','المُسْلِمِينَ',1,20,5,3,'inna'],
+[1,'إِنَّ [الْمُسْلِمِينَ] صَادِقُونَ','Sesungguhnya kaum muslimin itu jujur','الْمُسْلِمِينَ',1,20,5,3,'inna'],
 [1,'قُمْتُ [إِجْلَالًا] لِلْأُسْتَاذِ','Aku berdiri karena memuliakan ustadz','إِجْلَالًا',1,21,3,0,'ljl'],
 [1,'سِرْتُ وَ[النِّيلَ]','Aku berjalan bersama (menyusuri) sungai Nil','النِّيلَ',1,22,3,0,'mah'],
 // ===== BAB III: MAKHFUDHATUL ASMA' =====
-[2,'ذَهَبْتُ إِلَى [المَسْجِدِ]','Aku pergi ke masjid','المَسْجِدِ',2,23,4,0,'jar'],
-[2,'سَلَّمْتُ عَلَى [المُعَلِّمَيْنِ]','Aku memberi salam kepada dua guru','المُعَلِّمَيْنِ',2,23,5,4,'jar'],
+[2,'ذَهَبْتُ إِلَى [الْمَسْجِدِ]','Aku pergi ke masjid','الْمَسْجِدِ',2,23,4,0,'jar'],
+[2,'سَلَّمْتُ عَلَى [الْمُعَلِّمَيْنِ]','Aku memberi salam kepada dua guru','الْمُعَلِّمَيْنِ',2,23,5,4,'jar'],
 [2,'مَرَرْتُ بِـ[أَحْمَدَ]','Aku berjalan melewati Ahmad','أَحْمَدَ',2,23,3,6,'gms'],
-[2,'نَظَرْتُ إِلَى [المُسْلِمِينَ]','Aku memandang kaum muslimin','المُسْلِمِينَ',2,23,5,3,'jar'],
+[2,'نَظَرْتُ إِلَى [الْمُسْلِمِينَ]','Aku memandang kaum muslimin','الْمُسْلِمِينَ',2,23,5,3,'jar'],
 [2,'سَأَلْتُ عَنِ [الطَّالِبَاتِ]','Aku bertanya tentang para mahasiswi','الطَّالِبَاتِ',2,23,4,2,'jar'],
 [2,'سَلَّمْتُ عَلَى [أَبِيكَ]','Aku memberi salam kepada ayahmu','أَبِيكَ',2,23,5,5,'jar'],
 [2,'صَلَّيْتُ فِي [مَسَاجِدَ] كَثِيرَةٍ','Aku salat di banyak masjid','مَسَاجِدَ',2,23,3,6,'gms'],
 [2,'حَفِظْتُ دَرْسَ [النَّحْوِ]','Aku menghafalkan pelajaran nahwu','النَّحْوِ',2,24,4,0,'idf'],
-[2,'قَرَأْتُ كُتُبَ [العُلَمَاءِ]','Aku membaca kitab-kitab para ulama','العُلَمَاءِ',2,24,4,1,'idf'],
-[2,'هَذَا بَيْتُ [المُدَرِّسِينَ]','Ini rumah para pengajar','المُدَرِّسِينَ',2,24,5,3,'idf'],
+[2,'قَرَأْتُ كُتُبَ [الْعُلَمَاءِ]','Aku membaca kitab-kitab para ulama','الْعُلَمَاءِ',2,24,4,1,'idf'],
+[2,'هَذَا بَيْتُ [الْمُدَرِّسِينَ]','Ini rumah para pengajar','الْمُدَرِّسِينَ',2,24,5,3,'idf'],
 [2,'هَذَا كِتَابُ [أَخِيكَ]','Ini buku saudaramu','أَخِيكَ',2,24,5,5,'idf'],
 [2,'هَذِهِ مَدْرَسَةُ [فَاطِمَةَ]','Ini sekolah Fatimah','فَاطِمَةَ',2,24,3,6,'gms'],
-[2,'مَرَرْتُ بِالطَّالِبِ [المُجْتَهِدِ]','Aku melewati mahasiswa yang rajin','المُجْتَهِدِ',2,6,4,0,'nat'],
+[2,'مَرَرْتُ بِالطَّالِبِ [الْمُجْتَهِدِ]','Aku melewati mahasiswa yang rajin','الْمُجْتَهِدِ',2,6,4,0,'nat'],
 [2,'سَلَّمْتُ عَلَى زَيْدٍ وَ[عَمْرٍو]','Aku memberi salam kepada Zaid dan Amr','عَمْرٍو',2,7,4,0,'atf'],
-[2,'مَرَرْتُ بِالقَوْمِ [كُلِّهِمْ]','Aku melewati kaum itu seluruhnya','كُلِّ',2,8,4,0,'tkd']
+[2,'مَرَرْتُ بِالْقَوْمِ [كُلِّهِمْ]','Aku melewati kaum itu seluruhnya','كُلِّ',2,8,4,0,'tkd']
 ];
 const STEPS=[['Apa i‘rābnya?',I,4],['Mengapa demikian? (kedudukannya)',K.map(k=>k[0]),5],['Tanda i‘rābnya menggunakan apa?',T,6],['Mengapa memakai tanda itu?',A,7]];
 const $=s=>document.querySelector(s),app=$('#app');
@@ -176,6 +179,30 @@ let bab=null,list,idx,ans,opts,score,user=null,mulai=0,lastData=null;
 try{user=JSON.parse(localStorage.getItem('nahwu_user'))}catch(e){}
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+// ===== Suara (dibuat langsung oleh browser, tanpa file audio) =====
+let AC=null,SND=true;try{SND=localStorage.getItem('nahwu_suara')!=='0'}catch(e){}
+const sb=document.getElementById('snd');const setSnd=()=>{sb.textContent=SND?'🔊':'🔇';sb.setAttribute('aria-pressed',SND)};setSnd();
+sb.onclick=()=>{SND=!SND;try{localStorage.setItem('nahwu_suara',SND?'1':'0')}catch(e){}setSnd();if(SND)bunyi('klik')};
+function nada(f,t0,d,type,vol){const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,AC.currentTime+t0);
+ g.gain.setValueAtTime(0,AC.currentTime+t0);g.gain.linearRampToValueAtTime(vol||.18,AC.currentTime+t0+.015);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+t0+d);
+ o.connect(g).connect(AC.destination);o.start(AC.currentTime+t0);o.stop(AC.currentTime+t0+d+.05)}
+function bunyi(j){if(!SND)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+ if(j==='benar'){nada(660,0,.18,'sine');nada(990,.1,.3,'sine')}
+ else if(j==='salah'){nada(220,0,.22,'triangle',.2);nada(175,.12,.3,'triangle',.2)}
+ else if(j==='selesai'){[523,659,784,1047].forEach((f,i)=>nada(f,i*.12,.35,'sine',.16))}
+ else nada(880,0,.06,'sine',.08)}catch(e){}}
+// ===== Cetak miring istilah asing =====
+const DIA=/[āīūḍṭẓṣḥṡżĀĪŪḌṬẒṢḤṠŻ‘’]/;
+const GLOS=new Set('isim fi\'il fa\'il mubtada khabar nahwu i\'rab jar nashab rafa jazm mufrad taksir mudzakkar muannats inna kana kāna alfiyah ibnu argument driven inquiry khamsah badal wawu alif ya ghairu munsharif tamyiz hal athaf taukid na\'at'.split(' '));
+function miringkan(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('.ar,.target span,i,input,label,script,style')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+ const ns=[];while(w.nextNode())ns.push(w.currentNode);
+ ns.forEach(n=>{const t=n.nodeValue;if(!/[A-Za-z]/.test(t))return;const parts=t.split(/([A-Za-zāīūḍṭẓṣḥṡżĀĪŪḌṬẒṢḤṠŻ‘’'\-]+)/);let hit=false;
+  const fr=document.createDocumentFragment();parts.forEach(p=>{if(!p)return;const core=p.replace(/(-nya|-kan|-mu)$/,'');if(/[A-Za-z]/.test(p)&&(DIA.test(core)||GLOS.has(core.toLowerCase()))){const i=document.createElement('i');i.className='fx';i.textContent=p;fr.appendChild(i);hit=true}else fr.appendChild(document.createTextNode(p))});
+  if(hit)n.replaceWith(fr)})}
+['app','who'].forEach(id=>{const el=document.getElementById(id);new MutationObserver(()=>miringkan(el)).observe(el,{childList:true})});
+miringkan(document.querySelector('.sub'));
+
 function mkOpts(q){return STEPS.map(([,pool,k],s)=>{
  if(s===0)return [0,1,2];
  const c=q[k];let cand=pool.map((_,i)=>i).filter(i=>i!==c);
@@ -229,7 +256,7 @@ function result(){
  <div class="nav"><button id="gb">Pilih bab lain</button><button class="primary" id="re">Ulangi bab ini</button></div>`;
  lastData={bab:BAB[bab].nama,nama:user.nama,nim:user.nim,kelas:user.kelas,jumlah_soal:n,benar:tot,nilai,
   irab:score[0],kedudukan:score[1],tanda:score[2],alasan:score[3],durasi:Math.max(1,Math.round((Date.now()-mulai)/60000))};
- kirim();
+ bunyi('selesai');kirim();
 }
 function kirim(){
  const el=$('#st');if(!el)return;
@@ -244,9 +271,9 @@ app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return
  if(b.id==='gb'){history.replaceState(null,'',location.pathname);pilihBab();return}
  if(b.id==='re'){formId();return}
  if(b.id==='kr'){kirim();return}
- if(b.id==='nx'){idx++;idx<list.length?load():result();return}
+ if(b.id==='nx'){bunyi('klik');idx++;idx<list.length?load():result();return}
  if(b.dataset.s===undefined)return;
- const s=+b.dataset.s,o=+b.dataset.o;if(ans[s]!==null)return;ans[s]=o;if(o===list[idx][STEPS[s][2]])score[s]++;render()});
+ const s=+b.dataset.s,o=+b.dataset.o;if(ans[s]!==null)return;ans[s]=o;if(o===list[idx][STEPS[s][2]]){score[s]++;bunyi('benar')}else bunyi('salah');render()});
 const pb=+new URLSearchParams(location.search).get('bab');
 if(pb>=1&&pb<=3){bab=pb-1;formId()}else pilihBab();
 }
